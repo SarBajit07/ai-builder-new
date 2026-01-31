@@ -147,10 +147,6 @@ function fixUseClientDirective(content: string): string {
   return lines.join("\n");
 }
 
-<<<<<<< HEAD
-/* -------------------- API -------------------- */
-
-=======
 /**
  * Auto-migrate Tailwind v3 directives to v4.
  */
@@ -292,7 +288,6 @@ async function clearPreviewDirectory() {
   }
 }
 
->>>>>>> rajni
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -307,12 +302,9 @@ export async function POST(req: NextRequest) {
     const files = Object.entries(frontendFiles);
     console.log(`[WRITE-PREVIEW] Received ${files.length} files to write.`);
 
-<<<<<<< HEAD
-=======
     // Clear previous project files to ensure isolation
     await clearPreviewDirectory();
 
->>>>>>> rajni
     // Ensure layout exists (ONLY if missing)
     const layoutPath = path.join(PREVIEW_ROOT, "app/layout.tsx");
     try {
@@ -322,11 +314,8 @@ export async function POST(req: NextRequest) {
       await fs.writeFile(
         layoutPath,
         `
-<<<<<<< HEAD
-=======
 import "./globals.css";
 
->>>>>>> rajni
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -357,12 +346,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // Apply auto-fix for broken "use client" directives
       content = fixUseClientDirective(content);
 
-<<<<<<< HEAD
-=======
       // Auto-migrate Tailwind v3 to v4
       content = fixTailwindDirectives(content, normalized);
 
->>>>>>> rajni
       const fullPath = path.join(PREVIEW_ROOT, normalized);
       await fs.mkdir(path.dirname(fullPath), { recursive: true });
       await fs.writeFile(fullPath, content, "utf-8");
@@ -371,8 +357,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       written.push(normalized);
     }
 
-<<<<<<< HEAD
-=======
     // Check for package.json updates
     const newPackageJsonEntry = files.find(([f]) => f === "package.json");
     if (newPackageJsonEntry) {
@@ -424,7 +408,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       written.push("app/globals.css (fallback)");
     }
 
->>>>>>> rajni
     await restartDevServer();
 
     return NextResponse.json({

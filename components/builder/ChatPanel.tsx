@@ -1,11 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-<<<<<<< HEAD
-import { Loader2 } from "lucide-react";
-=======
 import { Loader2, CheckCircle, ArrowDown } from "lucide-react";
->>>>>>> rajni
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -13,40 +9,6 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-<<<<<<< HEAD
-} from "@/components/ui/select"; // ← now correctly imported after installing
-import { cn } from "@/lib/utils";
-
-interface Project {
-  frontendFiles: Record<string, string>;
-  backendFiles: Record<string, string>;
-  activeFile: string | null;
-  side: "frontend" | "backend";
-}
-
-interface ChatPanelProps {
-  project: Project;
-  setProject: React.Dispatch<React.SetStateAction<Project>>;
-  projectId?: string;
-  onSave?: (project: Project) => Promise<void>;
-}
-
-// Model list with icons (emoji for now – replace with real images later)
-const AVAILABLE_MODELS = [
-  {
-    value: "llama3.1:8b",
-    label: "Llama 3.1 8B",
-    provider: "Ollama",
-    icon: "🦙",
-  },
-  {
-    value: "qwen2.5-coder:3b-instruct-q6_K",
-    label: "Qwen 2.5 Coder 3B",
-    provider: "Ollama",
-    icon: "/icons/qwen.svg",
-  },
-  {
-=======
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import PlanPreviewCard from "./PlanPreviewCard";
@@ -76,25 +38,12 @@ const AVAILABLE_MODELS = [
 
   // Strong Ollama coding models (local, fast, good for development)
   {
->>>>>>> rajni
     value: "qwen2.5-coder:7b-instruct-q5_K_M",
     label: "Qwen 2.5 Coder 7B (Q5_K_M)",
     provider: "Ollama",
     icon: "/icons/qwen.svg",
   },
   {
-<<<<<<< HEAD
-    value: "qwen2.5-coder:7b-instruct",
-    label: "Qwen 2.5 Coder 7B (Instruct)",
-    provider: "Ollama",
-    icon: "/icons/qwen.svg",
-  },
-  {
-    value: "qwen2.5:7b",
-    label: "Qwen 2.5 7B",
-    provider: "Ollama",
-    icon: "❓",
-=======
     value: "deepseek-coder-v2:lite-instruct",
     label: "DeepSeek Coder V2 Lite",
     provider: "Ollama",
@@ -119,7 +68,6 @@ const AVAILABLE_MODELS = [
     label: "Qwen 2.5 Coder 7B Instruct",
     provider: "Ollama",
     icon: "/icons/qwen.svg",
->>>>>>> rajni
   },
   {
     value: "deepseek-coder:6.7b",
@@ -127,40 +75,11 @@ const AVAILABLE_MODELS = [
     provider: "Ollama",
     icon: "🔍",
   },
-<<<<<<< HEAD
-  {
-    value: "llama3:latest",
-    label: "Llama 3",
-    provider: "Ollama",
-    icon: "🦙",
-  },
-=======
->>>>>>> rajni
 ];
 
 export default function ChatPanel({ project, setProject, projectId, onSave }: ChatPanelProps) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-<<<<<<< HEAD
-  const [messages, setMessages] = useState<string[]>([]);
-  const [saving, setSaving] = useState(false);
-  const [selectedModel, setSelectedModel] = useState<string>(() => {
-    // Load preferred model from localStorage (client-only)
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("preferredModel") || "gpt-4o";
-    }
-    return "gpt-4o";
-  });
-
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  // Auto-scroll to bottom
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
-  // Persist selected model
-=======
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [saving, setSaving] = useState(false);
   const [selectedModel, setSelectedModel] = useState<string>(() => {
@@ -195,30 +114,12 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
     }
   }, [messages, isAtBottom]);
 
->>>>>>> rajni
   useEffect(() => {
     localStorage.setItem("preferredModel", selectedModel);
   }, [selectedModel]);
 
   const applyAgentActions = ({ files, message }: { files?: Record<string, string>; message?: string }) => {
     if (!files || Object.keys(files).length === 0) {
-<<<<<<< HEAD
-      setMessages((prev) => [...prev, "Agent: No valid file changes found 🤔"]);
-      return;
-    }
-
-    let changesApplied = 0;
-    const fileChanges: Record<string, string> = {};
-
-    Object.entries(files).forEach(([file, content]) => {
-      if (typeof content === "string") {
-        fileChanges[file] = content;
-        changesApplied++;
-      }
-    });
-
-    if (changesApplied > 0) {
-=======
       setMessages((prev) => [...prev, { type: 'agent', content: "No valid file changes found 🤔" }]);
       return;
     }
@@ -228,7 +129,6 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
     if (changedFiles.length > 0) {
       const fileChanges: Record<string, string> = Object.fromEntries(changedFiles);
 
->>>>>>> rajni
       setProject((prev) => ({
         ...prev,
         frontendFiles: { ...prev.frontendFiles, ...fileChanges },
@@ -236,34 +136,15 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
 
       setMessages((prev) => [
         ...prev,
-<<<<<<< HEAD
-        `Agent: ${changesApplied} file(s) updated successfully ✅`,
-        message ? `→ ${message}` : "",
-      ].filter(Boolean));
-    } else {
-      setMessages((prev) => [...prev, "Agent: No valid changes detected"]);
-=======
         { type: 'approved', filesCount: changedFiles.length, message },
       ]);
     } else {
       setMessages((prev) => [...prev, { type: 'agent', content: "No valid changes detected" }]);
->>>>>>> rajni
     }
   };
 
   const send = async () => {
     const prompt = input.trim();
-<<<<<<< HEAD
-    if (!prompt) return;
-
-    setLoading(true);
-    setMessages((prev) => [...prev, `You: ${prompt}`]);
-    setInput("");
-
-    setMessages((prev) => [...prev, "Agent is thinking..."]);
-
-    try {
-=======
     if (!prompt || loading) return;
 
     setLoading(true);
@@ -274,19 +155,14 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
 
     try {
       // Phase 1: Request plan only
->>>>>>> rajni
       const res = await fetch("/api/agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           prompt,
           project,
-<<<<<<< HEAD
-          model: selectedModel, // ← passed to backend
-=======
           model: selectedModel,
           phase: 'plan',
->>>>>>> rajni
         }),
       });
 
@@ -297,12 +173,6 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
 
       const data = await res.json();
 
-<<<<<<< HEAD
-      if (!data.success) throw new Error(data.error || "AI agent failed");
-
-      setMessages((prev) => prev.filter((msg) => msg !== "Agent is thinking..."));
-
-=======
       if (!data.success) throw new Error(data.error || "Failed to generate plan");
 
       setMessages((prev) => prev.filter((msg) => msg.type !== 'thinking'));
@@ -371,17 +241,10 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
       setMessages((prev) => prev.filter((msg) => msg.type !== 'thinking'));
 
       // Apply generated files to project
->>>>>>> rajni
       applyAgentActions({
         files: data.files,
         message: data.message,
       });
-<<<<<<< HEAD
-    } catch (err: any) {
-      console.error("Agent error:", err);
-      setMessages((prev) => prev.filter((msg) => msg !== "Agent is thinking..."));
-      setMessages((prev) => [...prev, `Error: ${err.message || "Try again"}`]);
-=======
 
       // Update approved message with usage
       setMessages((prev) => [
@@ -410,14 +273,11 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
         : err.message || "Failed to generate code";
 
       setMessages((prev) => [...prev, { type: 'error', content: errorMessage }]);
->>>>>>> rajni
     } finally {
       setLoading(false);
     }
   };
 
-<<<<<<< HEAD
-=======
   const handleReject = (planId: string) => {
     setMessages((prev) => [
       ...prev,
@@ -426,21 +286,14 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
     ]);
   };
 
->>>>>>> rajni
   const handleSave = async () => {
     if (!onSave) return;
     setSaving(true);
     try {
       await onSave(project);
-<<<<<<< HEAD
-      setMessages((prev) => [...prev, "Project saved successfully! 💾"]);
-    } catch (err) {
-      setMessages((prev) => [...prev, `Save failed: ${(err as Error).message}`]);
-=======
       setMessages((prev) => [...prev, { type: 'agent', content: "Project saved successfully! 💾" }]);
     } catch (err) {
       setMessages((prev) => [...prev, { type: 'error', content: `Save failed: ${(err as Error).message}` }]);
->>>>>>> rajni
     } finally {
       setSaving(false);
     }
@@ -454,11 +307,7 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
 
   return (
     <div className="flex h-full flex-col bg-gradient-to-b from-[#0A0A0A] to-black text-white">
-<<<<<<< HEAD
-      {/* Header with Model Selector */}
-=======
       {/* Header */}
->>>>>>> rajni
       <div className="p-4 border-b border-white/5 space-y-4 bg-[#111]/60 backdrop-blur-sm">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold tracking-tight">AI Agent</h2>
@@ -492,11 +341,7 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
           </div>
         </div>
 
-<<<<<<< HEAD
-        {/* Model Selector - Full Width */}
-=======
         {/* Model Selector */}
->>>>>>> rajni
         <Select value={selectedModel} onValueChange={setSelectedModel}>
           <SelectTrigger className="w-full h-10 rounded-xl border-zinc-800 bg-zinc-900/50 text-sm text-zinc-300 focus:ring-emerald-500/20 hover:bg-zinc-900 transition-colors">
             <div className="flex items-center gap-2">
@@ -543,16 +388,9 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
 
       {/* Messages area */}
       <div
-<<<<<<< HEAD
-        className={cn(
-          "flex-1 overflow-y-auto p-4 sm:p-5 space-y-4",
-          "scrollbar-modern"
-        )}
-=======
         ref={scrollContainerRef}
         onScroll={handleScroll}
         className={cn("flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4 relative", "scrollbar-modern")}
->>>>>>> rajni
       >
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center text-zinc-500">
@@ -561,36 +399,11 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
             </div>
             <p className="text-base">Ask the AI to build or modify your UI...</p>
             <p className="text-sm mt-2 text-zinc-600">
-<<<<<<< HEAD
-              Example: "Add a dark mode toggle button in the header"
-=======
               Example: "Create a contact form with validation"
->>>>>>> rajni
             </p>
           </div>
         )}
 
-<<<<<<< HEAD
-        {messages.map((msg, i) => (
-          <div
-            key={i}
-            className={cn(
-              "whitespace-pre-wrap p-3.5 rounded-2xl text-sm leading-relaxed max-w-[90%]",
-              msg.startsWith("You:")
-                ? "bg-emerald-900/20 border border-emerald-500/20 ml-auto"
-                : msg.startsWith("Error:")
-                  ? "bg-red-900/30 border border-red-500/20"
-                  : msg === "Agent is thinking..."
-                    ? "bg-zinc-900/60 italic text-zinc-400 animate-pulse"
-                    : "bg-zinc-900/60 border border-white/5 mr-auto"
-            )}
-          >
-            {msg}
-          </div>
-        ))}
-
-        <div ref={messagesEndRef} />
-=======
         {messages.map((msg, i) => {
           if (msg.type === 'user') {
             return (
@@ -726,7 +539,6 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
             <ArrowDown className="w-5 h-5" />
           </button>
         )}
->>>>>>> rajni
       </div>
 
       {/* Input area */}

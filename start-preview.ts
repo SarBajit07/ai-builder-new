@@ -8,11 +8,7 @@ let previewProcess: ChildProcess | null = null;
 if (!previewProcess) {
   console.log(`🚀 Starting Preview Next.js dev server on port ${port}...`);
   previewProcess = spawn("npx", ["next", "dev", "-p", port], {
-<<<<<<< HEAD
-    cwd: "preview", // important: start dev server in preview workspace
-=======
     cwd: "ai-preview", // important: start dev server in ai-preview workspace
->>>>>>> rajni
     shell: true,
     stdio: "inherit",
   });

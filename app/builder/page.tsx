@@ -58,10 +58,7 @@ function BuilderContent() {
       if (response.ok) {
         const data = await response.json();
         setProject({
-<<<<<<< HEAD
-=======
           id: data.id,
->>>>>>> rajni
           frontendFiles: data.frontendFiles || {},
           backendFiles: data.backendFiles || {},
           activeFile: null,
@@ -77,8 +74,6 @@ function BuilderContent() {
     }
   };
 
-<<<<<<< HEAD
-=======
   // Debounce logic for auto-save
   useEffect(() => {
     if (!projectId) return;
@@ -96,7 +91,6 @@ function BuilderContent() {
     return () => clearTimeout(timeoutId);
   }, [project, projectId]);
 
->>>>>>> rajni
   const saveProject = async () => {
     if (!projectId) return;
     setSaving(true);
@@ -110,15 +104,7 @@ function BuilderContent() {
           backendFiles: project.backendFiles,
         }),
       });
-<<<<<<< HEAD
-      if (response.ok) {
-        console.log("Project auto-saved ✅");
-      } else {
-        console.error("Auto-save failed:", await response.json().catch(() => ({})));
-      }
-=======
       // ... log success/fail
->>>>>>> rajni
     } catch (error) {
       console.error("Auto-save failed:", error);
     } finally {
@@ -239,11 +225,7 @@ function BuilderContent() {
 
       <main className="flex flex-1 overflow-hidden">
         {/* Chat sidebar */}
-<<<<<<< HEAD
-        <div className="w-96 border-r border-white/10 bg-[#111]/80 backdrop-blur-md overflow-y-auto">
-=======
         <div className="w-96 border-r border-white/10 bg-[#111]/80 backdrop-blur-md flex flex-col overflow-hidden">
->>>>>>> rajni
           <ChatPanel
             project={project}
             setProject={setProject}
