@@ -53,3 +53,27 @@ export interface KBFileFrontmatter {
     SCOPE?: string;
     'LAST-UPDATED'?: string;
 }
+
+// Vector Database Types
+export interface VectorSearchResult {
+    filePath: string;
+    chunkIndex: number;
+    text: string;
+    score: number;
+    priority: number;
+    scope?: string;
+}
+
+export interface EmbeddingMetadata {
+    model: string;
+    dimensions: number;
+    generatedAt: string;
+}
+
+export interface VectorIndexStats {
+    totalVectors: number;
+    dimension: number;
+    indexFullness: number;
+    lastIndexed?: string;
+}
+

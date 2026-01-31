@@ -211,7 +211,7 @@ function BuilderContent() {
 
       <main className="flex flex-1 overflow-hidden">
         {/* Chat sidebar */}
-        <div className="w-96 border-r border-white/10 bg-[#111]/80 backdrop-blur-md overflow-y-auto">
+        <div className="w-96 border-r border-white/10 bg-[#111]/80 backdrop-blur-md flex flex-col overflow-hidden">
           <ChatPanel
             project={project}
             setProject={setProject}

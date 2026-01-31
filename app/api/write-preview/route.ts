@@ -147,7 +147,62 @@ function fixUseClientDirective(content: string): string {
   return lines.join("\n");
 }
 
+/**
+ * Auto-migrate Tailwind v3 directives to v4.
+ */
+function fixTailwindDirectives(content: string, filename: string): string {
+  if (!filename.endsWith(".css")) return content;
+
+  let fixed = content;
+
+  // Replace v3 directives
+  const v3Directives = [
+    /@tailwind\s+base;?/g,
+    /@tailwind\s+components;?/g,
+    /@tailwind\s+utilities;?/g
+  ];
+
+  let hasV3 = false;
+  for (const re of v3Directives) {
+    if (re.test(fixed)) {
+      fixed = fixed.replace(re, "");
+      hasV3 = true;
+    }
+  }
+
+  if (hasV3) {
+    console.log(`[AUTO-FIX] Migrating ${filename} to Tailwind v4 syntax.`);
+    fixed = `@import "tailwindcss";\n\n` + fixed.trim();
+  }
+
+  return fixed;
+}
+
 /* -------------------- API -------------------- */
+
+async function clearPreviewDirectory() {
+  const whitelist = new Set([
+    "node_modules", ".next", "package.json", "package-lock.json",
+    "yarn.lock", "pnpm-lock.yaml", "bun.lockb",
+    "tsconfig.json", "next.config.js", "next.config.mjs", "next.config.ts",
+    "next-env.d.ts", ".env", ".env.local", ".gitignore", ".npmrc",
+    "eslintrc.json", ".eslintrc.json", "components.json",
+    "tailwind.config.ts", "tailwind.config.js", "postcss.config.js", "postcss.config.mjs",
+    "README.md", "jsconfig.json", "public",
+    "app/layout.tsx", "app/globals.css"
+  ]);
+
+  try {
+    const files = await fs.readdir(PREVIEW_ROOT);
+    for (const file of files) {
+      if (!whitelist.has(file)) {
+        await fs.rm(path.join(PREVIEW_ROOT, file), { recursive: true, force: true });
+      }
+    }
+  } catch (error) {
+    // Ignore error (e.g. dir not found)
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -163,6 +218,9 @@ export async function POST(req: NextRequest) {
     const files = Object.entries(frontendFiles);
     console.log(`[WRITE-PREVIEW] Received ${files.length} files to write.`);
 
+    // Clear previous project files to ensure isolation
+    await clearPreviewDirectory();
+
     // Ensure layout exists (ONLY if missing)
     const layoutPath = path.join(PREVIEW_ROOT, "app/layout.tsx");
     try {
@@ -172,6 +230,8 @@ export async function POST(req: NextRequest) {
       await fs.writeFile(
         layoutPath,
         `
+import "./globals.css";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -202,12 +262,140 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // Apply auto-fix for broken "use client" directives
       content = fixUseClientDirective(content);
 
+      // Auto-migrate Tailwind v3 to v4
+      content = fixTailwindDirectives(content, normalized);
+
       const fullPath = path.join(PREVIEW_ROOT, normalized);
       await fs.mkdir(path.dirname(fullPath), { recursive: true });
       await fs.writeFile(fullPath, content, "utf-8");
       console.log(`[WRITE-PREVIEW] Wrote ${normalized} (${content.length} chars)`);
 
       written.push(normalized);
+    }
+
+    // Check for package.json updates
+    const newPackageJsonEntry = files.find(([f]) => f === "package.json");
+    if (newPackageJsonEntry) {
+      const [, newContent] = newPackageJsonEntry;
+      const packageJsonPath = path.join(PREVIEW_ROOT, "package.json");
+      let currentContent = "";
+      try {
+        currentContent = await fs.readFile(packageJsonPath, "utf-8");
+      } catch {
+        // File doesn't exist
+      }
+
+      if (String(currentContent).trim() !== String(newContent).trim()) {
+        console.log("[WRITE-PREVIEW] package.json changed, running npm install...");
+        try {
+          const isWindows = process.platform === "win32";
+          await new Promise((resolve, reject) => {
+            const install = spawn(isWindows ? "cmd" : "npm", isWindows ? ["/c", "npm", "install"] : ["install"], {
+              cwd: PREVIEW_ROOT,
+              stdio: "inherit",
+              env: process.env,
+            });
+            install.on("close", (code) => {
+              if (code === 0) resolve(true);
+              else reject(new Error(`npm install failed with code ${code}`));
+            });
+            install.on("error", reject);
+          });
+          console.log("[WRITE-PREVIEW] npm install completed.");
+        } catch (e) {
+          console.error("[WRITE-PREVIEW] npm install failed:", e);
+        }
+      } else {
+        console.log("[WRITE-PREVIEW] package.json unchanged, skipping npm install.");
+      }
+    }
+
+    // Ensure globals.css exists (fallback)
+    const globalsPath = path.join(PREVIEW_ROOT, "app/globals.css");
+    try {
+      await fs.access(globalsPath);
+    } catch {
+      await fs.mkdir(path.dirname(globalsPath), { recursive: true });
+      await fs.writeFile(
+        globalsPath,
+        `@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius: 0.75rem;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+  }
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--color-background); color: var(--color-foreground); }
+}
+`.trim(),
+        "utf-8"
+      );
+      written.push("app/globals.css (fallback)");
     }
 
     await restartDevServer();

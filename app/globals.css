@@ -48,31 +48,26 @@ html {
 @layer utilities {
   .scrollbar-modern {
     scrollbar-width: thin;
-    /* Firefox */
-    scrollbar-color: #3f3f46 transparent;
-    /* zinc-700 default */
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
   }
 
   .scrollbar-modern::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
   }
 
   .scrollbar-modern::-webkit-scrollbar-track {
     background: transparent;
-    border-radius: 9999px;
   }
 
   .scrollbar-modern::-webkit-scrollbar-thumb {
-    background: #3f3f46;
-    /* zinc-700 */
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 9999px;
     transition: background 0.2s ease;
   }
 
   .scrollbar-modern:hover::-webkit-scrollbar-thumb {
-    background: #059669;
-    /* emerald-600 on hover */
+    background: rgba(255, 255, 255, 0.2);
   }
 
   /* Ultra-clean variant: only visible on hover */

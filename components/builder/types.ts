@@ -3,11 +3,18 @@
  * Message types for ChatPanel
  */
 
+export interface TokenUsage {
+    inputTokens: number;
+    outputTokens: number;
+    totalTokens: number;
+    cost: number;
+}
+
 export type ChatMessage =
     | { type: 'user'; content: string }
-    | { type: 'agent'; content: string }
-    | { type: 'plan'; plan: string; files: string[]; message?: string; id: string; prompt: string }
-    | { type: 'approved'; filesCount: number; message?: string }
+    | { type: 'agent'; content: string; usage?: TokenUsage }
+    | { type: 'plan'; plan: string; files: string[]; message?: string; id: string; prompt: string; usage?: TokenUsage }
+    | { type: 'approved'; filesCount: number; message?: string; usage?: TokenUsage }
     | { type: 'rejected'; reason?: string }
     | { type: 'error'; content: string }
     | { type: 'thinking'; message?: string };

@@ -1,15 +1,26 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { AppDataSource } from "@/lib/db/data-source";
-import { Project } from "@/lib/db/entities/Project";
-import { User } from "@/lib/db/entities/User";
+
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
   try {
+    // Dynamic import to catch load errors
+    console.log("Loading DB module...");
+    const { AppDataSource } = await import("@/lib/db/data-source");
+    const { Project } = await import("@/lib/db/entities/Project");
+    const { User } = await import("@/lib/db/entities/User");
+    console.log("DB module loaded.");
+
     const session = await getServerSession(authOptions);
+    console.log("[PROJECTS_DEBUG] Session:", JSON.stringify(session, null, 2));
+
     const userId = (session?.user as { id?: string })?.id;
+    console.log("[PROJECTS_DEBUG] UserId from session:", userId);
+
     if (!userId) {
+      console.log("[PROJECTS_DEBUG] No userId, returning 401");
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -18,9 +29,11 @@ export async function POST(req: Request) {
 
     const userRepo = db.getRepository(User);
     const user = await userRepo.findOne({ where: { id: userId } });
+    console.log("[PROJECTS_DEBUG] User found in DB:", user ? "YES" : "NO", user?.id);
 
     if (!user) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+      console.log("[PROJECTS_DEBUG] User not found in DB, returning 403");
+      return NextResponse.json({ error: "User not found - Please Logout and Login" }, { status: 403 });
     }
 
     const repo = db.getRepository(Project);
@@ -35,10 +48,10 @@ export async function POST(req: Request) {
     await repo.save(project);
 
     return NextResponse.json(project);
-  } catch (error) {
-    console.error("Error creating project:", error);
+  } catch (error: any) {
+    console.error("Error creating project (Dynamic Import):", error);
     return NextResponse.json(
-      { error: "Failed to create project" },
+      { error: "Failed to create project", details: error.message, stack: error.stack },
       { status: 500 }
     );
   }
@@ -46,6 +59,9 @@ export async function POST(req: Request) {
 
 export async function GET(req: Request) {
   try {
+    const { AppDataSource } = await import("@/lib/db/data-source");
+    const { Project } = await import("@/lib/db/entities/Project");
+
     const session = await getServerSession(authOptions);
     const userId = (session?.user as { id?: string })?.id;
     if (!userId) {
@@ -80,10 +96,10 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json(projects);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching projects:", error);
     return NextResponse.json(
-      { error: "Failed to fetch projects" },
+      { error: "Failed to fetch projects", details: error.message },
       { status: 500 }
     );
   }
@@ -91,6 +107,9 @@ export async function GET(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
+    const { AppDataSource } = await import("@/lib/db/data-source");
+    const { Project } = await import("@/lib/db/entities/Project");
+
     const session = await getServerSession(authOptions);
     const userId = (session?.user as { id?: string })?.id;
     if (!userId) {
@@ -135,10 +154,10 @@ export async function PATCH(req: Request) {
     await repo.save(project);
 
     return NextResponse.json(project);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error updating project:", error);
     return NextResponse.json(
-      { error: "Failed to update project" },
+      { error: "Failed to update project", details: error.message },
       { status: 500 }
     );
   }
@@ -146,6 +165,9 @@ export async function PATCH(req: Request) {
 
 export async function PUT(req: Request) {
   try {
+    const { AppDataSource } = await import("@/lib/db/data-source");
+    const { Project } = await import("@/lib/db/entities/Project");
+
     const session = await getServerSession(authOptions);
     const userId = (session?.user as { id?: string })?.id;
     if (!userId) {
@@ -185,10 +207,10 @@ export async function PUT(req: Request) {
     await repo.save(project);
 
     return NextResponse.json(project);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error saving project files:", error);
     return NextResponse.json(
-      { error: "Failed to save project" },
+      { error: "Failed to save project", details: error.message },
       { status: 500 }
     );
   }
@@ -196,6 +218,9 @@ export async function PUT(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    const { AppDataSource } = await import("@/lib/db/data-source");
+    const { Project } = await import("@/lib/db/entities/Project");
+
     const session = await getServerSession(authOptions);
     const userId = (session?.user as { id?: string })?.id;
     if (!userId) {
@@ -226,10 +251,10 @@ export async function DELETE(req: Request) {
     await repo.remove(project);
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error deleting project:", error);
     return NextResponse.json(
-      { error: "Failed to delete project" },
+      { error: "Failed to delete project", details: error.message },
       { status: 500 }
     );
   }

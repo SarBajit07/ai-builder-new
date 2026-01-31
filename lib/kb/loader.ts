@@ -161,3 +161,65 @@ export function clearCache(): void {
     cache.manifest = undefined;
     cache.files.clear();
 }
+
+/**
+ * Load all KB files from the kb directory
+ */
+export function loadKBFiles(): KBFileContent[] {
+    const manifest = loadManifest();
+    const kbFiles: KBFileContent[] = [];
+
+    // Get all file paths from manifest
+    const filePaths = Object.keys(manifest.files);
+
+    // If manifest is empty, scan directory
+    if (filePaths.length === 0) {
+        const files = scanKBDirectory();
+        files.forEach(relativePath => {
+            const file = loadKBFile(relativePath);
+            if (file) {
+                kbFiles.push(file);
+            }
+        });
+    } else {
+        // Load files from manifest
+        filePaths.forEach(relativePath => {
+            const file = loadKBFile(relativePath);
+            if (file) {
+                kbFiles.push(file);
+            }
+        });
+    }
+
+    return kbFiles;
+}
+
+/**
+ * Recursively scan KB directory for .md files
+ */
+function scanKBDirectory(dir: string = ''): string[] {
+    const fullPath = path.join(KB_DIR, dir);
+    const files: string[] = [];
+
+    try {
+        const entries = fs.readdirSync(fullPath, { withFileTypes: true });
+
+        for (const entry of entries) {
+            const relativePath = path.join(dir, entry.name);
+
+            if (entry.isDirectory()) {
+                // Skip hidden directories and node_modules
+                if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
+                    files.push(...scanKBDirectory(relativePath));
+                }
+            } else if (entry.isFile() && entry.name.endsWith('.md')) {
+                // Convert Windows paths to forward slashes
+                files.push(relativePath.replace(/\\/g, '/'));
+            }
+        }
+    } catch (error) {
+        console.error(`[KB] Error scanning directory ${dir}:`, error);
+    }
+
+    return files;
+}

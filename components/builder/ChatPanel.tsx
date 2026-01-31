@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Loader2, CheckCircle } from "lucide-react";
+import { Loader2, CheckCircle, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -14,20 +14,29 @@ import { cn } from "@/lib/utils";
 import PlanPreviewCard from "./PlanPreviewCard";
 import type { ChatMessage, Project, ChatPanelProps } from "./types";
 
-// Model list with icons
+// Updated model list — focused on strong, current models capable of good website/app generation
 const AVAILABLE_MODELS = [
+  // Top Anthropic models (best quality for complex Next.js / Tailwind / full apps)
   {
-    value: "llama3.1:8b",
-    label: "Llama 3.1 8B",
-    provider: "Ollama",
-    icon: "🦙",
+    value: "claude-sonnet-4-20250514",
+    label: "Claude Sonnet 4 (Best Quality)",
+    provider: "Anthropic",
+    icon: "🧠",
   },
   {
-    value: "qwen2.5-coder:3b-instruct-q6_K",
-    label: "Qwen 2.5 Coder 3B",
-    provider: "Ollama",
-    icon: "/icons/qwen.svg",
+    value: "claude-3-5-sonnet-20241022",
+    label: "Claude 3.5 Sonnet (Oct 2024)",
+    provider: "Anthropic",
+    icon: "🌟",
   },
+  {
+    value: "claude-opus-4-20250620",
+    label: "Claude Opus 4 (Max Power)",
+    provider: "Anthropic",
+    icon: "🔥",
+  },
+
+  // Strong Ollama coding models (local, fast, good for development)
   {
     value: "qwen2.5-coder:7b-instruct-q5_K_M",
     label: "Qwen 2.5 Coder 7B (Q5_K_M)",
@@ -35,28 +44,36 @@ const AVAILABLE_MODELS = [
     icon: "/icons/qwen.svg",
   },
   {
-    value: "qwen2.5-coder:7b-instruct",
-    label: "Qwen 2.5 Coder 7B (Instruct)",
+    value: "deepseek-coder-v2:lite-instruct",
+    label: "DeepSeek Coder V2 Lite",
+    provider: "Ollama",
+    icon: "🔍",
+  },
+  {
+    value: "llama3.1:8b-instruct-q5_K_M",
+    label: "Llama 3.1 8B Instruct (Q5)",
+    provider: "Ollama",
+    icon: "🦙",
+  },
+  {
+    value: "qwen2.5-coder:3b-instruct-q6_K",
+    label: "Qwen 2.5 Coder 3B (Fast)",
     provider: "Ollama",
     icon: "/icons/qwen.svg",
   },
+
+  // Keep a few of your original ones if you still want them
   {
-    value: "qwen2.5:7b",
-    label: "Qwen 2.5 7B",
+    value: "qwen2.5-coder:7b-instruct",
+    label: "Qwen 2.5 Coder 7B Instruct",
     provider: "Ollama",
-    icon: "❓",
+    icon: "/icons/qwen.svg",
   },
   {
     value: "deepseek-coder:6.7b",
     label: "DeepSeek Coder 6.7B",
     provider: "Ollama",
     icon: "🔍",
-  },
-  {
-    value: "llama3:latest",
-    label: "Llama 3",
-    provider: "Ollama",
-    icon: "🦙",
   },
 ];
 
@@ -73,10 +90,29 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
   });
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isAtBottom, setIsAtBottom] = useState(true);
+  const [showScrollButton, setShowScrollButton] = useState(false);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    setIsAtBottom(true);
+    setShowScrollButton(false);
+  };
+
+  const handleScroll = () => {
+    if (!scrollContainerRef.current) return;
+    const { scrollTop, scrollHeight, clientHeight } = scrollContainerRef.current;
+    const isBottom = scrollHeight - scrollTop - clientHeight < 100;
+    setIsAtBottom(isBottom);
+    setShowScrollButton(!isBottom);
+  };
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    if (isAtBottom) {
+      scrollToBottom();
+    }
+  }, [messages, isAtBottom]);
 
   useEffect(() => {
     localStorage.setItem("preferredModel", selectedModel);
@@ -114,6 +150,7 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
     setLoading(true);
     setMessages((prev) => [...prev, { type: 'user', content: prompt }]);
     setInput("");
+    setTimeout(scrollToBottom, 50); // Force scroll on user send
     setMessages((prev) => [...prev, { type: 'thinking', message: 'Generating plan...' }]);
 
     try {
@@ -150,6 +187,7 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
           message: data.message,
           id: crypto.randomUUID(),
           prompt, // Store original prompt for later use
+          usage: data.usage,
         },
       ]);
     } catch (err: any) {
@@ -172,7 +210,6 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
     setMessages((prev) => [...prev, { type: 'thinking', message: 'Generating code...' }]);
 
     try {
-      // Phase 2: Generate files from approved plan
       console.log('[ChatPanel] Approving plan, using model:', selectedModel);
       console.log('[ChatPanel] Files to generate:', planMessage.files);
 
@@ -208,6 +245,18 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
         files: data.files,
         message: data.message,
       });
+
+      // Update approved message with usage
+      setMessages((prev) => [
+        ...prev,
+        {
+          type: 'approved',
+          filesCount: Object.keys(data.files).length,
+          message: data.message,
+          usage: data.usage
+        },
+      ]);
+
     } catch (err: any) {
       console.error('[ChatPanel] Code generation error:', err);
       console.error('[ChatPanel] Error details:', {
@@ -338,7 +387,11 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
       </div>
 
       {/* Messages area */}
-      <div className={cn("flex-1 overflow-y-auto p-4 sm:p-5 space-y-4", "scrollbar-modern")}>
+      <div
+        ref={scrollContainerRef}
+        onScroll={handleScroll}
+        className={cn("flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4 relative", "scrollbar-modern")}
+      >
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center text-zinc-500">
             <div className="w-16 h-16 rounded-2xl bg-zinc-900/50 flex items-center justify-center mb-4">
@@ -365,16 +418,28 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
 
           if (msg.type === 'plan') {
             return (
-              <PlanPreviewCard
-                key={i}
-                id={msg.id}
-                plan={msg.plan}
-                files={msg.files}
-                message={msg.message}
-                onApprove={handleApprove}
-                onReject={handleReject}
-                disabled={loading}
-              />
+              <div key={i}>
+                <PlanPreviewCard
+                  id={msg.id}
+                  plan={msg.plan}
+                  files={msg.files}
+                  message={msg.message}
+                  onApprove={handleApprove}
+                  onReject={handleReject}
+                  disabled={loading}
+                />
+                {msg.usage && (
+                  <div className="mt-1 text-xs text-zinc-500 flex items-center justify-end gap-2 px-1">
+                    <span>{msg.usage.totalTokens.toLocaleString()} tokens</span>
+                    {msg.usage.cost > 0 && (
+                      <>
+                        <span>•</span>
+                        <span>${msg.usage.cost.toFixed(4)}</span>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
             );
           }
 
@@ -392,6 +457,17 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
                   {msg.filesCount} file{msg.filesCount !== 1 ? 's' : ''} updated
                   {msg.message && ` • ${msg.message}`}
                 </p>
+                {msg.usage && (
+                  <div className="mt-3 pt-3 border-t border-emerald-500/20 text-xs text-emerald-400/70 flex items-center gap-2">
+                    <span>{msg.usage.totalTokens.toLocaleString()} tokens</span>
+                    {msg.usage.cost > 0 && (
+                      <>
+                        <span>•</span>
+                        <span>${msg.usage.cost.toFixed(4)}</span>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
             );
           }
@@ -443,6 +519,16 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
         })}
 
         <div ref={messagesEndRef} />
+
+        {/* Scroll to bottom button */}
+        {showScrollButton && (
+          <button
+            onClick={scrollToBottom}
+            className="fixed bottom-24 right-8 p-2 bg-emerald-600 text-white rounded-full shadow-lg hover:bg-emerald-500 transition-all z-50 animate-in fade-in zoom-in duration-200"
+          >
+            <ArrowDown className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
       {/* Input area */}
