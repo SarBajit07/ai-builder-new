@@ -4,8 +4,14 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
+<<<<<<< HEAD
     "previewModeId": "51bc0a994e11a9b6401a2808ab0f5ab2",
     "previewModeSigningKey": "0ef5a39d79181f6c2257a3430757e0a5b18e8b94b6c2221b40bd4eb45eea6799",
     "previewModeEncryptionKey": "fb1186071564ee6ac5ab62e8c2a8072d19dece4661487a36fcce8e7d025a9cb4"
+=======
+    "previewModeId": "e2af1e79ab1a46eae16c0c51c7611cdd",
+    "previewModeSigningKey": "615e93868178f2f738bc28ed8cc1031ab2bfc5075a627d4f0971daa70421f8ae",
+    "previewModeEncryptionKey": "52a9406302177dc98b6f1c7e280466d4d03e408501623c722bea53545793c101"
+>>>>>>> rajni
   }
 }

@@ -58,6 +58,10 @@ function BuilderContent() {
       if (response.ok) {
         const data = await response.json();
         setProject({
+<<<<<<< HEAD
+=======
+          id: data.id,
+>>>>>>> rajni
           frontendFiles: data.frontendFiles || {},
           backendFiles: data.backendFiles || {},
           activeFile: null,
@@ -73,6 +77,26 @@ function BuilderContent() {
     }
   };
 
+<<<<<<< HEAD
+=======
+  // Debounce logic for auto-save
+  useEffect(() => {
+    if (!projectId) return;
+
+    const timeoutId = setTimeout(() => {
+      // Only save if there are changes (you might want to track 'isDirty' state in real app)
+      // For now, we save periodically if files exist to ensure sync.
+      // However, real "auto-save" usually triggers on change.
+      // Let's assume the user wants standard "save on change" behavior.
+      // Since 'project' state changes on every edit, this effect runs often.
+      // We'll just debounce the API call.
+      saveProject();
+    }, 2000); // 2 seconds debounce
+
+    return () => clearTimeout(timeoutId);
+  }, [project, projectId]);
+
+>>>>>>> rajni
   const saveProject = async () => {
     if (!projectId) return;
     setSaving(true);
@@ -86,11 +110,15 @@ function BuilderContent() {
           backendFiles: project.backendFiles,
         }),
       });
+<<<<<<< HEAD
       if (response.ok) {
         console.log("Project auto-saved ✅");
       } else {
         console.error("Auto-save failed:", await response.json().catch(() => ({})));
       }
+=======
+      // ... log success/fail
+>>>>>>> rajni
     } catch (error) {
       console.error("Auto-save failed:", error);
     } finally {
@@ -211,7 +239,11 @@ function BuilderContent() {
 
       <main className="flex flex-1 overflow-hidden">
         {/* Chat sidebar */}
+<<<<<<< HEAD
         <div className="w-96 border-r border-white/10 bg-[#111]/80 backdrop-blur-md overflow-y-auto">
+=======
+        <div className="w-96 border-r border-white/10 bg-[#111]/80 backdrop-blur-md flex flex-col overflow-hidden">
+>>>>>>> rajni
           <ChatPanel
             project={project}
             setProject={setProject}

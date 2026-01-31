@@ -48,6 +48,7 @@ html {
 @layer utilities {
   .scrollbar-modern {
     scrollbar-width: thin;
+<<<<<<< HEAD
     /* Firefox */
     scrollbar-color: #3f3f46 transparent;
     /* zinc-700 default */
@@ -56,23 +57,42 @@ html {
   .scrollbar-modern::-webkit-scrollbar {
     width: 6px;
     height: 6px;
+=======
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+>>>>>>> rajni
   }
 
   .scrollbar-modern::-webkit-scrollbar-track {
     background: transparent;
+<<<<<<< HEAD
     border-radius: 9999px;
   }
 
   .scrollbar-modern::-webkit-scrollbar-thumb {
     background: #3f3f46;
     /* zinc-700 */
+=======
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+>>>>>>> rajni
     border-radius: 9999px;
     transition: background 0.2s ease;
   }
 
   .scrollbar-modern:hover::-webkit-scrollbar-thumb {
+<<<<<<< HEAD
     background: #059669;
     /* emerald-600 on hover */
+=======
+    background: rgba(255, 255, 255, 0.2);
+>>>>>>> rajni
   }
 
   /* Ultra-clean variant: only visible on hover */

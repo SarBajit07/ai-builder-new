@@ -1,0 +1,101 @@
+{
+    "kb_version": "1.0.0",
+    "token_budget": 1500,
+    "files": {
+        "core/coding_rules.md": {
+            "priority": 100,
+            "always": true,
+            "tags": [
+                "global"
+            ]
+        },
+        "core/architecture.md": {
+            "priority": 95,
+            "always": true,
+            "tags": [
+                "global"
+            ]
+        },
+        "frameworks/nextjs.md": {
+            "priority": 85,
+            "keywords": [
+                "next",
+                "nextjs",
+                "app router",
+                "server component",
+                "routing",
+                "pages",
+                "route"
+            ],
+            "cascade": [
+                "frameworks/react.md"
+            ]
+        },
+        "frameworks/react.md": {
+            "priority": 80,
+            "keywords": [
+                "react",
+                "component",
+                "hook",
+                "state",
+                "effect",
+                "jsx",
+                "tsx"
+            ]
+        },
+        "frameworks/tailwind.md": {
+            "priority": 75,
+            "keywords": [
+                "tailwind",
+                "css",
+                "style",
+                "design",
+                "ui",
+                "responsive",
+                "dark mode"
+            ]
+        },
+        "project/conventions.md": {
+            "priority": 70,
+            "always": true,
+            "tags": [
+                "project"
+            ]
+        },
+        "project/ui_patterns.md": {
+            "priority": 65,
+            "keywords": [
+                "ui",
+                "ux",
+                "design",
+                "layout",
+                "component",
+                "button",
+                "card",
+                "form",
+                "premium"
+            ]
+        },
+        "agents/planner.md": {
+            "priority": 60,
+            "tags": [
+                "agent",
+                "planner"
+            ]
+        },
+        "agents/coder.md": {
+            "priority": 60,
+            "tags": [
+                "agent",
+                "coder"
+            ]
+        },
+        "agents/reviewer.md": {
+            "priority": 60,
+            "tags": [
+                "agent",
+                "reviewer"
+            ]
+        }
+    }
+}

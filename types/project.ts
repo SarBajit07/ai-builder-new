@@ -9,6 +9,9 @@ export type FileMap = Record<string, string>;
  * Core state shape for the builder/project editor
  */
 export interface ProjectState {
+  /** Project ID from DB */
+  id?: string;
+
   /** Frontend files (Next.js pages, components, styles, etc.) */
   frontendFiles: FileMap;
 

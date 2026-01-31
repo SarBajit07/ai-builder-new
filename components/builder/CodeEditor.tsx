@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Editor from "@monaco-editor/react";
 import FileTree from "./FileTree";
 import { ProjectState } from "@/types/project";
 import { cn } from "@/lib/utils";
-import { FileCode, AlertCircle } from "lucide-react";
+import { FileCode, AlertCircle, Save, Check, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface CodeEditorProps {
   project: ProjectState;
@@ -20,6 +21,13 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
   const [activeFile, setActiveFile] = useState<string | null>(null);
   const [currentContent, setCurrentContent] = useState("");
   const [isDirty, setIsDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const editorRef = useRef<any>(null);
+
+  const handleFormat = () => {
+    editorRef.current?.getAction('editor.action.formatDocument')?.run();
+  };
 
   useEffect(() => {
     const nextActiveFile = project.activeFile || filePaths[0] || null;
@@ -56,6 +64,54 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
     if (path.endsWith(".json")) return "json";
     return "plaintext";
   };
+
+  const handleSaveFile = async () => {
+    if (!activeFile || !isDirty) return;
+
+    setSaving(true);
+    setSaveStatus('saving');
+
+    try {
+      const res = await fetch('/api/files/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filePath: activeFile,
+          content: currentContent,
+          projectId: project.id || 'default',
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!data.success) throw new Error(data.error);
+
+      setSaveStatus('saved');
+      setIsDirty(false);
+
+      // Reset to idle after 2s
+      setTimeout(() => setSaveStatus('idle'), 2000);
+    } catch (error: any) {
+      console.error('Save failed:', error);
+      setSaveStatus('error');
+      setTimeout(() => setSaveStatus('idle'), 3000);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Keyboard shortcut: Ctrl+S / Cmd+S
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        handleSaveFile();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeFile, isDirty, currentContent]);
 
   return (
     <div className="flex h-full bg-[#0A0A0A] text-white overflow-hidden rounded-2xl border border-white/5 shadow-2xl">
@@ -99,9 +155,44 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
             )}
           </div>
 
-          {/* Optional: add file actions here later (e.g. format, undo) */}
-          <div className="flex items-center gap-2 text-xs text-zinc-500">
-            {activeFile && getLanguage(activeFile).toUpperCase()}
+          {/* Save Button and Status */}
+          <div className="flex items-center gap-3">
+            {activeFile && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={handleFormat}
+                className="h-7 text-xs text-zinc-400 hover:text-white hover:bg-white/5"
+                title="Format Document (Alt+Shift+F)"
+              >
+                Format
+              </Button>
+            )}
+            {activeFile && isDirty && (
+              <Button
+                size="sm"
+                onClick={handleSaveFile}
+                disabled={saving}
+                className="rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 transition-all text-xs px-3 py-1.5"
+              >
+                {saveStatus === 'saving' && <Loader2 className="w-3 h-3 mr-1.5 animate-spin" />}
+                {saveStatus === 'saved' && <Check className="w-3 h-3 mr-1.5" />}
+                {saveStatus === 'idle' && <Save className="w-3 h-3 mr-1.5" />}
+                {saveStatus === 'error' && <AlertCircle className="w-3 h-3 mr-1.5" />}
+                {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved!' : saveStatus === 'error' ? 'Failed' : 'Save'}
+              </Button>
+            )}
+
+            {saveStatus === 'saved' && (
+              <span className="text-xs text-emerald-400 animate-pulse">✓</span>
+            )}
+            {saveStatus === 'error' && (
+              <span className="text-xs text-red-400">Failed to save</span>
+            )}
+
+            <div className="text-xs text-zinc-500">
+              {activeFile && getLanguage(activeFile).toUpperCase()}
+            </div>
           </div>
         </div>
 
@@ -114,17 +205,26 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
               value={currentContent}
               theme="vs-dark"
               onChange={handleEditorChange}
+              onMount={(editor) => {
+                // @ts-ignore
+                editorRef.current = editor;
+              }}
               options={{
-                minimap: { enabled: false },
+                minimap: { enabled: true, scale: 0.75 },
                 fontSize: 14,
                 lineNumbers: "on",
                 scrollBeyondLastLine: false,
                 automaticLayout: true,
                 padding: { top: 16, bottom: 16 },
-                fontFamily: "'Fira Code', 'Consolas', monospace",
+                fontFamily: "'Geist Mono', 'Fira Code', 'Consolas', monospace",
                 cursorBlinking: "smooth",
+                cursorSmoothCaretAnimation: "on",
                 cursorStyle: "line",
                 smoothScrolling: true,
+                bracketPairColorization: { enabled: true },
+                guides: { bracketPairs: true, indentation: true },
+                formatOnPaste: true,
+                formatOnType: true,
               }}
             />
           ) : (
