@@ -58,6 +58,7 @@ function BuilderContent() {
       if (response.ok) {
         const data = await response.json();
         setProject({
+          id: data.id,
           frontendFiles: data.frontendFiles || {},
           backendFiles: data.backendFiles || {},
           activeFile: null,
@@ -73,6 +74,23 @@ function BuilderContent() {
     }
   };
 
+  // Debounce logic for auto-save
+  useEffect(() => {
+    if (!projectId) return;
+
+    const timeoutId = setTimeout(() => {
+      // Only save if there are changes (you might want to track 'isDirty' state in real app)
+      // For now, we save periodically if files exist to ensure sync.
+      // However, real "auto-save" usually triggers on change.
+      // Let's assume the user wants standard "save on change" behavior.
+      // Since 'project' state changes on every edit, this effect runs often.
+      // We'll just debounce the API call.
+      saveProject();
+    }, 2000); // 2 seconds debounce
+
+    return () => clearTimeout(timeoutId);
+  }, [project, projectId]);
+
   const saveProject = async () => {
     if (!projectId) return;
     setSaving(true);
@@ -86,11 +104,7 @@ function BuilderContent() {
           backendFiles: project.backendFiles,
         }),
       });
-      if (response.ok) {
-        console.log("Project auto-saved ✅");
-      } else {
-        console.error("Auto-save failed:", await response.json().catch(() => ({})));
-      }
+      // ... log success/fail
     } catch (error) {
       console.error("Auto-save failed:", error);
     } finally {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Editor from "@monaco-editor/react";
 import FileTree from "./FileTree";
 import { ProjectState } from "@/types/project";
@@ -23,6 +23,11 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
   const [isDirty, setIsDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const editorRef = useRef<any>(null);
+
+  const handleFormat = () => {
+    editorRef.current?.getAction('editor.action.formatDocument')?.run();
+  };
 
   useEffect(() => {
     const nextActiveFile = project.activeFile || filePaths[0] || null;
@@ -73,7 +78,7 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
         body: JSON.stringify({
           filePath: activeFile,
           content: currentContent,
-          projectId: 'default', // TODO: Use actual project ID
+          projectId: project.id || 'default',
         }),
       });
 
@@ -152,6 +157,17 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
 
           {/* Save Button and Status */}
           <div className="flex items-center gap-3">
+            {activeFile && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={handleFormat}
+                className="h-7 text-xs text-zinc-400 hover:text-white hover:bg-white/5"
+                title="Format Document (Alt+Shift+F)"
+              >
+                Format
+              </Button>
+            )}
             {activeFile && isDirty && (
               <Button
                 size="sm"
@@ -189,17 +205,26 @@ export default function CodeEditor({ project, onFileChange, onActiveFileChange }
               value={currentContent}
               theme="vs-dark"
               onChange={handleEditorChange}
+              onMount={(editor) => {
+                // @ts-ignore
+                editorRef.current = editor;
+              }}
               options={{
-                minimap: { enabled: false },
+                minimap: { enabled: true, scale: 0.75 },
                 fontSize: 14,
                 lineNumbers: "on",
                 scrollBeyondLastLine: false,
                 automaticLayout: true,
                 padding: { top: 16, bottom: 16 },
-                fontFamily: "'Fira Code', 'Consolas', monospace",
+                fontFamily: "'Geist Mono', 'Fira Code', 'Consolas', monospace",
                 cursorBlinking: "smooth",
+                cursorSmoothCaretAnimation: "on",
                 cursorStyle: "line",
                 smoothScrolling: true,
+                bracketPairColorization: { enabled: true },
+                guides: { bracketPairs: true, indentation: true },
+                formatOnPaste: true,
+                formatOnType: true,
               }}
             />
           ) : (

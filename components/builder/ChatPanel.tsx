@@ -430,7 +430,12 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
                 />
                 {msg.usage && (
                   <div className="mt-1 text-xs text-zinc-500 flex items-center justify-end gap-2 px-1">
-                    <span>{msg.usage.totalTokens.toLocaleString()} tokens</span>
+                    <span title={`Input: ${msg.usage.inputTokens.toLocaleString()} | Output: ${msg.usage.outputTokens.toLocaleString()}`}>
+                      {msg.usage.totalTokens.toLocaleString()} tokens
+                      <span className="text-zinc-600 ml-1">
+                        ({(msg.usage.inputTokens / 1000).toFixed(1)}k in / {(msg.usage.outputTokens / 1000).toFixed(1)}k out)
+                      </span>
+                    </span>
                     {msg.usage.cost > 0 && (
                       <>
                         <span>•</span>
@@ -459,7 +464,12 @@ export default function ChatPanel({ project, setProject, projectId, onSave }: Ch
                 </p>
                 {msg.usage && (
                   <div className="mt-3 pt-3 border-t border-emerald-500/20 text-xs text-emerald-400/70 flex items-center gap-2">
-                    <span>{msg.usage.totalTokens.toLocaleString()} tokens</span>
+                    <span title={`Input: ${msg.usage.inputTokens.toLocaleString()} | Output: ${msg.usage.outputTokens.toLocaleString()}`}>
+                      {msg.usage.totalTokens.toLocaleString()} tokens
+                      <span className="opacity-70 ml-1">
+                        ({(msg.usage.inputTokens / 1000).toFixed(1)}k in / {(msg.usage.outputTokens / 1000).toFixed(1)}k out)
+                      </span>
+                    </span>
                     {msg.usage.cost > 0 && (
                       <>
                         <span>•</span>

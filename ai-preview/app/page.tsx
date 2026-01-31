@@ -1,150 +1,287 @@
-import { ArrowRight, CheckCircle, Star, Zap, Shield, Globe } from 'lucide-react'
+import { Github, Linkedin, Mail, ExternalLink, Code, Palette, Database, Globe } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import Image from 'next/image'
 import Link from 'next/link'
 
 export default function HomePage() {
+  const projects = [
+    {
+      title: 'E-Commerce Platform',
+      description: 'Full-stack e-commerce solution with React, Node.js, and PostgreSQL',
+      image: '/api/placeholder/400/250',
+      tech: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
+      github: '#',
+      live: '#'
+    },
+    {
+      title: 'Task Management App',
+      description: 'Collaborative task management with real-time updates',
+      image: '/api/placeholder/400/250',
+      tech: ['Next.js', 'TypeScript', 'Prisma', 'Socket.io'],
+      github: '#',
+      live: '#'
+    },
+    {
+      title: 'Weather Dashboard',
+      description: 'Beautiful weather app with location-based forecasts',
+      image: '/api/placeholder/400/250',
+      tech: ['Vue.js', 'OpenWeather API', 'Chart.js'],
+      github: '#',
+      live: '#'
+    }
+  ]
+
+  const skills = [
+    { name: 'Frontend Development', icon: Code, items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
+    { name: 'Backend Development', icon: Database, items: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB'] },
+    { name: 'Design & UI/UX', icon: Palette, items: ['Figma', 'Adobe XD', 'Responsive Design', 'Accessibility'] },
+    { name: 'DevOps & Tools', icon: Globe, items: ['Docker', 'AWS', 'Git', 'CI/CD'] }
+  ]
+
   return (
     <main className="relative">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 bg-black/20 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-4">
+            <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              JD
+            </div>
+            <div className="hidden md:flex space-x-8">
+              <Link href="#home" className="hover:text-blue-400 transition-colors">Home</Link>
+              <Link href="#about" className="hover:text-blue-400 transition-colors">About</Link>
+              <Link href="#projects" className="hover:text-blue-400 transition-colors">Projects</Link>
+              <Link href="#skills" className="hover:text-blue-400 transition-colors">Skills</Link>
+              <Link href="#contact" className="hover:text-blue-400 transition-colors">Contact</Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+
       {/* Hero Section */}
-      <section className="relative px-6 lg:px-8 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <div className="mb-8 inline-flex items-center rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm px-6 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700 shadow-lg">
-              <Star className="mr-2 h-4 w-4 text-yellow-500" />
-              New: Premium features now available
+      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-3xl"></div>
+        <div className="relative z-10 text-center max-w-4xl mx-auto px-4">
+          <div className="mb-8">
+            <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 p-1">
+              <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center">
+                <span className="text-4xl font-bold">JD</span>
+              </div>
             </div>
-            <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl">
-              Build Something
-              <span className="block bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Extraordinary
-              </span>
-            </h1>
-            <p className="mt-6 text-lg leading-8 text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-              Create stunning applications with our premium platform. Fast, secure, and designed for the modern web. Join thousands of developers who trust our solution.
-            </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
-              <Link
-                href="#features"
-                className="group relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-4 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-              >
-                Get Started
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="#about"
-                className="inline-flex items-center text-sm font-semibold leading-6 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                Learn more
-                <ArrowRight className="ml-1 h-4 w-4" />
-              </Link>
-            </div>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Rajnikant Joshi
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 text-gray-300">
+            Full Stack Developer & UI/UX Enthusiast
+          </p>
+          <p className="text-lg mb-12 text-gray-400 max-w-2xl mx-auto">
+            Crafting beautiful, functional web experiences with modern technologies. 
+            Passionate about clean code, user experience, and innovative solutions.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white px-8 py-3 rounded-full transition-all duration-300 hover:scale-105">
+              View My Work
+            </Button>
+            <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 px-8 py-3 rounded-full transition-all duration-300 hover:scale-105">
+              Download CV
+            </Button>
+          </div>
+          <div className="flex justify-center space-x-6 mt-12">
+            <Link href="#" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-300">
+              <Github size={24} />
+            </Link>
+            <Link href="#" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-300">
+              <Linkedin size={24} />
+            </Link>
+            <Link href="#" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-300">
+              <Mail size={24} />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section id="features" className="py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-base font-semibold leading-7 text-blue-600 dark:text-blue-400">
-              Everything you need
-            </h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              Powerful features for modern development
-            </p>
-            <p className="mt-6 text-lg leading-8 text-slate-600 dark:text-slate-300">
-              Our platform provides all the tools you need to build, deploy, and scale your applications with confidence.
-            </p>
-          </div>
-          <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
-              <div className="group relative">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 transition-opacity group-hover:opacity-100" />
-                <div className="relative flex flex-col items-start p-8 rounded-2xl bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm ring-1 ring-slate-200 dark:ring-slate-700 shadow-lg transition-all duration-200 group-hover:scale-105 group-hover:shadow-xl">
-                  <div className="rounded-lg bg-blue-600 p-2 ring-1 ring-blue-600/10">
-                    <Zap className="h-6 w-6 text-white" />
-                  </div>
-                  <dt className="mt-4 font-semibold text-slate-900 dark:text-white">
-                    Lightning Fast
-                  </dt>
-                  <dd className="mt-2 leading-7 text-slate-600 dark:text-slate-300">
-                    Optimized for performance with cutting-edge technology. Experience blazing-fast load times and smooth interactions.
-                  </dd>
-                </div>
-              </div>
-              <div className="group relative">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 opacity-0 transition-opacity group-hover:opacity-100" />
-                <div className="relative flex flex-col items-start p-8 rounded-2xl bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm ring-1 ring-slate-200 dark:ring-slate-700 shadow-lg transition-all duration-200 group-hover:scale-105 group-hover:shadow-xl">
-                  <div className="rounded-lg bg-purple-600 p-2 ring-1 ring-purple-600/10">
-                    <Shield className="h-6 w-6 text-white" />
-                  </div>
-                  <dt className="mt-4 font-semibold text-slate-900 dark:text-white">
-                    Secure by Design
-                  </dt>
-                  <dd className="mt-2 leading-7 text-slate-600 dark:text-slate-300">
-                    Enterprise-grade security with end-to-end encryption. Your data is protected with industry-leading security measures.
-                  </dd>
-                </div>
-              </div>
-              <div className="group relative">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-pink-500/10 to-blue-500/10 opacity-0 transition-opacity group-hover:opacity-100" />
-                <div className="relative flex flex-col items-start p-8 rounded-2xl bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm ring-1 ring-slate-200 dark:ring-slate-700 shadow-lg transition-all duration-200 group-hover:scale-105 group-hover:shadow-xl">
-                  <div className="rounded-lg bg-pink-600 p-2 ring-1 ring-pink-600/10">
-                    <Globe className="h-6 w-6 text-white" />
-                  </div>
-                  <dt className="mt-4 font-semibold text-slate-900 dark:text-white">
-                    Global Scale
-                  </dt>
-                  <dd className="mt-2 leading-7 text-slate-600 dark:text-slate-300">
-                    Deploy worldwide with our global CDN. Reach users anywhere with minimal latency and maximum reliability.
-                  </dd>
-                </div>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 px-6 py-24 text-center shadow-2xl sm:px-16">
-            <div className="absolute inset-0 bg-black/20" />
-            <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent" />
-            <div className="relative">
-              <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Ready to get started?
-              </h2>
-              <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-white/90">
-                Join thousands of developers who are already building amazing things. Start your journey today.
+      {/* About Section */}
+      <section id="about" className="py-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            About Me
+          </h2>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-lg text-gray-300 mb-6 leading-relaxed">
+                I'm a passionate full-stack developer with over 5 years of experience creating 
+                digital solutions that make a difference. I specialize in modern web technologies 
+                and have a keen eye for design and user experience.
               </p>
-              <div className="mt-10 flex items-center justify-center gap-x-6">
-                <Link
-                  href="#signup"
-                  className="group relative inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-sm font-semibold text-slate-900 shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Start Free Trial
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  href="#contact"
-                  className="inline-flex items-center text-sm font-semibold leading-6 text-white hover:text-white/80 transition-colors"
-                >
-                  Contact Sales
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
+              <p className="text-lg text-gray-300 mb-6 leading-relaxed">
+                When I'm not coding, you'll find me exploring new technologies, contributing to 
+                open-source projects, or sharing knowledge with the developer community.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {['JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Python'].map((tech) => (
+                  <span key={tech} className="px-4 py-2 bg-white/10 rounded-full text-sm backdrop-blur-sm border border-white/20">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="relative">
+              <div className="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                <div className="text-6xl opacity-20">👨‍💻</div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            Featured Projects
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <Card key={index} className="group bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-105 overflow-hidden">
+                <div className="relative h-48 bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
+                  <div className="text-4xl opacity-30">🚀</div>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-gray-400 mb-4 text-sm leading-relaxed">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech.map((tech) => (
+                      <span key={tech} className="px-2 py-1 bg-white/10 rounded text-xs text-gray-300">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex space-x-4">
+                    <Link href={project.github} className="text-gray-400 hover:text-white transition-colors">
+                      <Github size={20} />
+                    </Link>
+                    <Link href={project.live} className="text-gray-400 hover:text-white transition-colors">
+                      <ExternalLink size={20} />
+                    </Link>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            Skills & Expertise
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {skills.map((skill, index) => {
+              const IconComponent = skill.icon
+              return (
+                <Card key={index} className="bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-105 p-6">
+                  <div className="flex items-center mb-4">
+                    <div className="p-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg mr-4">
+                      <IconComponent size={24} className="text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-white">{skill.name}</h3>
+                  </div>
+                  <ul className="space-y-2">
+                    {skill.items.map((item) => (
+                      <li key={item} className="text-gray-400 text-sm">
+                        • {item}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            Get In Touch
+          </h2>
+          <Card className="bg-white/5 backdrop-blur-sm border border-white/10 p-8">
+            <div className="text-center mb-8">
+              <p className="text-lg text-gray-300 mb-6">
+                I'm always interested in new opportunities and exciting projects. 
+                Let's discuss how we can work together!
+              </p>
+            </div>
+            <form className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                  <input 
+                    type="text" 
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white placeholder-gray-400"
+                    placeholder="Your name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                  <input 
+                    type="email" 
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white placeholder-gray-400"
+                    placeholder="your.email@example.com"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                <input 
+                  type="text" 
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white placeholder-gray-400"
+                  placeholder="Project inquiry"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <textarea 
+                  rows={6}
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white placeholder-gray-400 resize-none"
+                  placeholder="Tell me about your project..."
+                ></textarea>
+              </div>
+              <div className="text-center">
+                <Button className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white px-8 py-3 rounded-full transition-all duration-300 hover:scale-105">
+                  Send Message
+                </Button>
+              </div>
+            </form>
+          </Card>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border-t border-slate-200 dark:border-slate-700">
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-          <div className="text-center">
-            <p className="text-sm leading-5 text-slate-500 dark:text-slate-400">
-              © 2024 Your Company. All rights reserved.
-            </p>
+      <footer className="py-12 px-4 border-t border-white/10">
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-gray-400 mb-4">
+            © 2024 John Doe. All rights reserved.
+          </p>
+          <div className="flex justify-center space-x-6">
+            <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+              <Github size={20} />
+            </Link>
+            <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+              <Linkedin size={20} />
+            </Link>
+            <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+              <Mail size={20} />
+            </Link>
           </div>
         </div>
       </footer>

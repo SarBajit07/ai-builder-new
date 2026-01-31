@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  // @ts-ignore
-  // turbopack: {
-  //   root: ".",
-  // },
+  poweredByHeader: false,
+  reactStrictMode: true,
+  // Note: eslint config removed to satisfy strict Next v16 types if needed
 };
 
 export default nextConfig;

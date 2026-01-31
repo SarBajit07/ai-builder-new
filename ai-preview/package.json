@@ -1,21 +1,30 @@
 {
-    "name": "ai-preview",
-    "version": "0.1.0",
-    "private": true,
-    "scripts": {
-        "dev": "next dev",
-        "build": "next build",
-        "start": "next start"
-    },
-    "dependencies": {
-        "@tailwindcss/postcss": "^4",
-        "clsx": "^2.1.1",
-        "framer-motion": "^12.29.2",
-        "lucide-react": "^0.563.0",
-        "next": "16.0.10",
-        "react": "19.2.1",
-        "react-dom": "19.2.1",
-        "tailwind-merge": "^3.4.0",
-        "tailwindcss": "^4"
-    }
+  "name": "modern-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "lucide-react": "^0.263.1",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^5.0.0",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "^16.0.0"
+  }
 }
