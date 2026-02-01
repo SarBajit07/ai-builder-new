@@ -1,50 +1,48 @@
-import { pipeline, env } from '@xenova/transformers';
-
 /**
  * Embedding Service
- * Generates vector embeddings from text using Transformers.js
+ * Generates vector embeddings using Ollama's nomic-embed-text model (768 dimensions)
+ * This ensures consistency with the KB sync script
  */
-
-// Disable local model cache in development
-env.cacheDir = './.cache/transformers';
-
-let embeddingPipeline: any = null;
 
 export interface EmbeddingResult {
     embedding: number[];
     dimensions: number;
 }
 
-/**
- * Initialize the embedding model
- * Uses all-MiniLM-L6-v2 by default (384 dimensions)
- */
-const initEmbeddingModel = async () => {
-    if (embeddingPipeline) {
-        return embeddingPipeline;
-    }
-
-    const modelName = process.env.EMBEDDING_MODEL || 'Xenova/all-MiniLM-L6-v2';
-
-    console.log(`Loading embedding model: ${modelName}`);
-    embeddingPipeline = await pipeline('feature-extraction', modelName);
-    console.log('Embedding model loaded successfully');
-
-    return embeddingPipeline;
-};
+const OLLAMA_API_URL = 'http://localhost:11434/api/embeddings';
+const EMBEDDING_MODEL = 'nomic-embed-text';
+const EXPECTED_DIMENSIONS = 768;
 
 /**
- * Generate embedding for a single text
+ * Generate embedding for a single text using Ollama
  */
 export const generateEmbedding = async (text: string): Promise<EmbeddingResult> => {
     try {
-        const model = await initEmbeddingModel();
+        const response = await fetch(OLLAMA_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                model: EMBEDDING_MODEL,
+                prompt: text,
+            }),
+        });
 
-        // Generate embedding
-        const output = await model(text, { pooling: 'mean', normalize: true });
+        if (!response.ok) {
+            throw new Error(`Ollama API error: ${response.status} ${response.statusText}`);
+        }
 
-        // Convert to regular array
-        const embedding = Array.from(output.data) as number[];
+        const data = await response.json();
+        const embedding = data.embedding as number[];
+
+        if (!embedding || !Array.isArray(embedding)) {
+            throw new Error('Invalid embedding response from Ollama');
+        }
+
+        if (embedding.length !== EXPECTED_DIMENSIONS) {
+            console.warn(
+                `Warning: Expected ${EXPECTED_DIMENSIONS} dimensions, got ${embedding.length}`
+            );
+        }
 
         return {
             embedding,
@@ -64,10 +62,8 @@ export const generateEmbeddingsBatch = async (
     texts: string[]
 ): Promise<EmbeddingResult[]> => {
     try {
-        const model = await initEmbeddingModel();
-
-        // Process in batches to avoid memory issues
-        const batchSize = 10;
+        // Process in batches to avoid overwhelming Ollama
+        const batchSize = 5;
         const results: EmbeddingResult[] = [];
 
         for (let i = 0; i < texts.length; i += batchSize) {
@@ -75,12 +71,7 @@ export const generateEmbeddingsBatch = async (
 
             const embeddings = await Promise.all(
                 batch.map(async (text) => {
-                    const output = await model(text, { pooling: 'mean', normalize: true });
-                    const embedding = Array.from(output.data) as number[];
-                    return {
-                        embedding,
-                        dimensions: embedding.length,
-                    };
+                    return await generateEmbedding(text);
                 })
             );
 
@@ -88,7 +79,9 @@ export const generateEmbeddingsBatch = async (
 
             // Log progress for large batches
             if (texts.length > batchSize) {
-                console.log(`Processed ${Math.min(i + batchSize, texts.length)}/${texts.length} embeddings`);
+                console.log(
+                    `Processed ${Math.min(i + batchSize, texts.length)}/${texts.length} embeddings`
+                );
             }
         }
 

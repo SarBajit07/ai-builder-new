@@ -1,9 +1,5 @@
 const RUNTIME_PUBLIC_PATH = "server/chunks/ssr/[turbopack]_runtime.js";
-<<<<<<< HEAD
-const RELATIVE_ROOT_PATH = "../../../../..";
-=======
 const RELATIVE_ROOT_PATH = "..";
->>>>>>> rajni
 const ASSET_PREFIX = "/_next/";
 /**
  * This file contains runtime types and functions that are shared between all

@@ -61,7 +61,7 @@ export const semanticSearch = async (
         const searchResults: SemanticSearchResult[] = results.matches
             .filter((match) => match.score && match.score >= minScore)
             .map((match) => ({
-                filePath: match.metadata?.filePath as string,
+                filePath: (match.metadata?.filePath || match.metadata?.source) as string,
                 chunkIndex: match.metadata?.chunkIndex as number,
                 text: match.metadata?.text as string,
                 score: match.score || 0,

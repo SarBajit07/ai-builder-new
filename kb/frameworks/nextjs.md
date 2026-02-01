@@ -8,45 +8,28 @@ LAST-UPDATED: 2026-01-27
 # Next.js 16 App Router Rules
 
 ## Routing
-- Use App Router exclusively, never Pages Router
-- File-based routing in `app/` directory
-- Dynamic segments use `[param]` syntax
-- Catch-all routes use `[...slug]` syntax
-- Use `(groups)` for logical organization without affecting URL
-- Parallel routes with `@folder` syntax for layouts
+- Use App Router exclusively
+- **Type-safe Parms**: Define interfaces for `params` and `searchParams`
+- **Dynamic Routes**: Use `[slug]` for dynamic segments, `[...slug]` for catch-all
+- **Route Groups**: Use `(group)` for organizational isolation
+
+## Data Mutation (Server Actions)
+- **Primary Method**: Use Server Actions (`app/actions.ts`) for ALL form submissions and mutations
+- **No API Routes**: Avoid `app/api/` unless for external webhooks or complex streaming
+- **Validation**: Validate all inputs with Zod schema in the action
+- **Feedback**: Use `useFormStatus` and `useActionState` for loading/error states
 
 ## Components
-- Server components by default
-- Client components ONLY for interactivity (use `"use client"` directive)
-- Place `"use client"` directive at the top of file, exactly: `"use client";`
-- Server components can fetch data directly
-- Client components receive data via props
+- **Server Default**: All components are Server Components by default
+- **Client Boundary**: Add `"use client";` ONLY when using hooks (`useState`, `useEffect`) or event listeners
+- **Composition**: Pass Server Components as `children` to Client Components to preserve rendering optimization
 
-## Data Fetching
-- Use `async/await` directly in server components
-- No need for `getServerSideProps` or `getStaticProps`
-- Use `fetch()` with Next.js caching options
-- Streaming with `loading.tsx` for instant loading states
-
-## Special Files
-- `layout.tsx` - Shared layouts
-- `page.tsx` - Route pages
-- `loading.tsx` - Loading UI
-- `error.tsx` - Error boundaries
-- `not-found.tsx` - 404 pages
+## Configuration
+- **Output**: Use `output: 'standalone'` in `next.config.mjs` for Docker optimization
+- **Images**: Use `next/image` exclusively with defined width/height or fill
+- **Fonts**: Use `next/font` with `variable` for Tailwind integration
 
 ## Metadata
-- Use Metadata API, never `<Head>` component
-- Export `metadata` object or `generateMetadata` function
-- Include title, description, and Open Graph data
-
-## API Routes
-- Prefer server actions over API routes for mutations
-- API routes in `app/api/[route]/route.ts`
-- Export named functions: GET, POST, PUT, DELETE, PATCH
-- Use `NextRequest` and `NextResponse` types
-
-## Imports
-- Use `next/server` for server-side utilities
-- Use `next/navigation` for client-side routing
-- Never import from `next/router` (Pages Router)
+- **Dynamic**: Use `generateMetadata({ params }): Promise<Metadata>` for dynamic pages
+- **Static**: Export `const metadata: Metadata = { ... }` for static pages
+- **OpenGraph**: Always include `title`, `description`, and `openGraph` images

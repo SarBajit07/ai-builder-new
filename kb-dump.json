@@ -1,0 +1,852 @@
+[
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzU=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.720Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "## Design Standards\n- Modern Tailwind CSS with premium effects\n- Glassmorphism, gradients, shadows, hover states\n- Responsive design (sm/md/lg breakpoints)\n- Dark mode support (`dark:` classes)\n- lucide-react icons\n- Professional typography\n"
+    },
+    "embedding_preview": [
+      -0.70530051,
+      0.523412,
+      -3.35259771,
+      -0.912674785,
+      1.13027453,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "cHJvamVjdC91aV9wYXR0ZXJucy5tZCM0",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:37.910Z",
+      "scope": "PROJECT",
+      "source": "project/ui_patterns.md",
+      "text": "## Component Patterns\n\n### Buttons\n- **Primary**: `h-10 px-6 rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20`\n- **Outline**: `h-10 px-6 rounded-full border border-input hover:bg-accent hover:text-accent-foreground`\n- **Ghost**: `h-10 px-4 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium`\n\n### Cards\n- **Base**: `rounded-3xl p-6 sm:p-8 bg-card text-card-foreground border shadow-sm`\n- **Interactive**: `cursor-pointer hover:border-primary/50 transition-colors group relative overflow-hidden`\n\n### Typography (Inter/Geist)\n- **H1**: `text-4xl sm:text-5xl font-extrabold tracking-tight`\n- **H2**: `text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100`\n- **Gradient Text**: `bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-indigo-600`\n"
+    },
+    "embedding_preview": [
+      0.173143685,
+      0.414557368,
+      -3.10465217,
+      -1.30070579,
+      1.09230936,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9yZWFjdC5tZCM0",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:34.180Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/react.md",
+      "text": "## Rendering\n- Avoid inline object/array creation in render\n- Use keys for lists (stable, unique identifiers)\n- Conditional rendering with ternary or &&\n- Fragment `<>` for multiple elements without wrapper\n"
+    },
+    "embedding_preview": [
+      -0.625916064,
+      0.659352779,
+      -3.10500336,
+      -1.7086494,
+      1.20327497,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9jb2RpbmdfcnVsZXMubWQjMA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:31.818Z",
+      "scope": "CORE",
+      "source": "core/coding_rules.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 100\nSCOPE: global\nLAST-UPDATED: 2026-01-27\n---\n\n# Core Coding Rules\n"
+    },
+    "embedding_preview": [
+      -0.313335508,
+      1.07822621,
+      -3.50994682,
+      -0.496424019,
+      0.815226674,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjMQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:32.796Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "## Routing\n- Use App Router exclusively\n- **Type-safe Parms**: Define interfaces for `params` and `searchParams`\n- **Dynamic Routes**: Use `[slug]` for dynamic segments, `[...slug]` for catch-all\n- **Route Groups**: Use `(group)` for organizational isolation\n"
+    },
+    "embedding_preview": [
+      -0.514856815,
+      1.37876332,
+      -2.97617817,
+      -1.11711037,
+      1.63875556,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9jb2RpbmdfcnVsZXMubWQjMw==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:31.982Z",
+      "scope": "CORE",
+      "source": "core/coding_rules.md",
+      "text": "## Code Quality\n- No unused imports or variables\n- Remove commented-out code before committing\n- Handle all async operations with proper error handling\n- Never mutate props or state directly\n- Use meaningful variable names (avoid single letters except `i`, `j` in loops)\n"
+    },
+    "embedding_preview": [
+      0.0616135523,
+      -0.0690319762,
+      -2.88785219,
+      -1.32256,
+      1.18102849,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9jb2RpbmdfcnVsZXMubWQjMg==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:31.924Z",
+      "scope": "CORE",
+      "source": "core/coding_rules.md",
+      "text": "## TypeScript\n- Use TypeScript strict mode\n- Define explicit types for function parameters and return values\n- Avoid `any` type; use `unknown` if type is truly unknown\n- Use type guards for type narrowing\n- Prefer `interface` over `type` for object shapes\n"
+    },
+    "embedding_preview": [
+      0.31675005,
+      0.40192014,
+      -3.44094229,
+      -1.3379178,
+      1.61059535,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzM=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.647Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "## Client/Server Components\n- Server components by default\n- Client components ONLY for interactivity\n- `\"use client\"` directive: exactly `\"use client\";` as first line (double quotes + semicolon)\n- Never add `\"use client\"` to server components\n"
+    },
+    "embedding_preview": [
+      -0.963059,
+      0.127918214,
+      -3.1239028,
+      -1.45907319,
+      1.89988697,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9yZWFjdC5tZCMw",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:33.961Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/react.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 80\nSCOPE: framework/react\nLAST-UPDATED: 2026-01-27\n---\n\n# React 19 Patterns\n"
+    },
+    "embedding_preview": [
+      -0.243073836,
+      0.43808648,
+      -2.91508484,
+      -1.26231897,
+      1.23058712,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9hcmNoaXRlY3R1cmUubWQjMg==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:30.489Z",
+      "scope": "CORE",
+      "source": "core/architecture.md",
+      "text": "## File Organization\n- Group related files by feature, not by type\n- Keep related files close in the directory structure\n- Use index files for clean exports\n"
+    },
+    "embedding_preview": [
+      0.482208967,
+      -0.0926508754,
+      -3.45001674,
+      -1.21210778,
+      0.503281593,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy90YWlsd2luZC5tZCMx",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:35.304Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/tailwind.md",
+      "text": "## Tailwind CSS v4 (Standard)\n- **CRITICAL**: Tailwind v4 uses CSS variables and `@theme` blocks instead of `tailwind.config.js`.\n- Always include the following in `app/globals.css`:\n```css\n@import \"tailwindcss\";\n\n@theme {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-border: var(--border);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-destructive: var(--destructive);\n  --color-input: var(--input);\n  --color-ring: var(--ring);\n}\n\n:root {\n  --background: oklch(1 0 0);\n  --foreground: oklch(0.145 0 0);\n  --border: oklch(0.922 0 0);\n  /* ... other variables ... */\n}\n\n.dark {\n  --background: oklch(0.145 0 0);\n  --foreground: oklch(0.985 0 0);\n  --border: oklch(1 0 0 / 10%);\n}\n```\n- **Utility Approach**: Use `border-border`, `bg-background`, `text-primary` etc. sparingly only if the theme variables are defined.\n- **Glassmorphism**: Use `bg-white/10 backdrop-blur-md border border-white/20`.\n- **Animations**: Use `animate-in`, `fade-in`, `zoom-in` (requires `tw-animate-css`).\n"
+    },
+    "embedding_preview": [
+      0.749684,
+      0.36512208,
+      -2.80547881,
+      -2.26772261,
+      0.386971205,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9hcmNoaXRlY3R1cmUubWQjNA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:30.559Z",
+      "scope": "CORE",
+      "source": "core/architecture.md",
+      "text": "## Data Flow\n- Unidirectional data flow\n- Props down, events up\n- Avoid prop drilling beyond 2-3 levels\n- Use context for truly global state only\n"
+    },
+    "embedding_preview": [
+      0.654635191,
+      1.13006723,
+      -3.74691129,
+      -0.64790374,
+      1.3574748,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9yZWFjdC5tZCMx",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:34.017Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/react.md",
+      "text": "## Hooks Rules\n- Only call hooks at the top level\n- Only call hooks from React functions\n- Use `useState` for simple state\n- Use `useReducer` for complex state logic\n- Use `useEffect` sparingly; prefer server components when possible\n- Clean up effects with return function\n- Specify dependencies array correctly\n"
+    },
+    "embedding_preview": [
+      -0.148160249,
+      0.0208194628,
+      -3.2654,
+      -1.28985178,
+      1.09167302,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjMA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:32.712Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 85\nSCOPE: framework/nextjs\nLAST-UPDATED: 2026-01-27\n---\n\n# Next.js 16 App Router Rules\n"
+    },
+    "embedding_preview": [
+      -0.10601189,
+      -0.182820648,
+      -2.93667,
+      -1.44667494,
+      0.741434216,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9jb2RpbmdfcnVsZXMubWQjNQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:32.090Z",
+      "scope": "CORE",
+      "source": "core/coding_rules.md",
+      "text": "## Imports\n- Group imports: external libraries first, then internal modules\n- Use absolute imports with `@/` prefix for project files\n- Remove unused imports\n"
+    },
+    "embedding_preview": [
+      -0.0516081415,
+      0.823569238,
+      -2.742275,
+      -1.77877593,
+      0.842908919,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjNg==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:15:47.958Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "## API Routes\n- Prefer server actions over API routes for mutations\n- API routes in `app/api/[route]/route.ts`\n- Export named functions: GET, POST, PUT, DELETE, PATCH\n- Use `NextRequest` and `NextResponse` types\n"
+    },
+    "embedding_preview": [
+      -0.41688028,
+      0.56477654,
+      -4.05315876,
+      -0.623395562,
+      2.27880549,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3Jldmlld2VyLm1kIzU=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.909Z",
+      "scope": "AGENTS",
+      "source": "agents/reviewer.md",
+      "text": "## Refinement Strategy\n- Fix critical issues (syntax, logic errors)\n- Enhance UI if basic/non-premium\n- Add missing features if incomplete\n- Improve code quality if poor\n- Provide full updated file, not patches\n"
+    },
+    "embedding_preview": [
+      1.12524009,
+      -0.118435249,
+      -2.83530712,
+      -0.460192293,
+      1.88675344,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3BsYW5uZXIubWQjNA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.106Z",
+      "scope": "AGENTS",
+      "source": "agents/planner.md",
+      "text": "## Feature Completeness\n- Never plan placeholders or TODOs\n- Every feature must be fully specified\n- Include error handling in plan\n- Consider edge cases\n"
+    },
+    "embedding_preview": [
+      0.721461535,
+      0.379139602,
+      -3.3311255,
+      -0.730068147,
+      1.16336918,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzE=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.581Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "## Output Format\n- ONLY output valid JSON: `{ \"files\": { \"path\": \"full code\" }, \"message\": \"...\" }`\n- Generate ONLY files specified in plan\n- Full, complete, runnable code only\n"
+    },
+    "embedding_preview": [
+      0.601777673,
+      0.577993274,
+      -2.93054914,
+      -0.540672243,
+      1.23770595,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9hcmNoaXRlY3R1cmUubWQjMw==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:30.526Z",
+      "scope": "CORE",
+      "source": "core/architecture.md",
+      "text": "## State Management\n- Use local state by default\n- Lift state only when necessary for sharing\n- Consider server state vs client state separation\n- Minimize state duplication\n"
+    },
+    "embedding_preview": [
+      0.241349652,
+      0.751291335,
+      -3.37496948,
+      -1.26671183,
+      1.34808993,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3BsYW5uZXIubWQjNQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.141Z",
+      "scope": "AGENTS",
+      "source": "agents/planner.md",
+      "text": "## Integration\n- Review existing files before planning\n- Build upon existing structure\n- Don't break existing functionality\n- Maintain consistency\n"
+    },
+    "embedding_preview": [
+      0.170072123,
+      -0.142742261,
+      -3.19642854,
+      -1.04586577,
+      0.702899098,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3Jldmlld2VyLm1kIzA=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.725Z",
+      "scope": "AGENTS",
+      "source": "agents/reviewer.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 60\nSCOPE: agent/reviewer\nLAST-UPDATED: 2026-01-27\n---\n\n# Review Agent Rules\n"
+    },
+    "embedding_preview": [
+      -0.254925609,
+      -0.31235072,
+      -3.50149965,
+      -0.321067214,
+      0.92035228,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjMg==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:32.876Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "## Data Mutation (Server Actions)\n- **Primary Method**: Use Server Actions (`app/actions.ts`) for ALL form submissions and mutations\n- **No API Routes**: Avoid `app/api/` unless for external webhooks or complex streaming\n- **Validation**: Validate all inputs with Zod schema in the action\n- **Feedback**: Use `useFormStatus` and `useActionState` for loading/error states\n"
+    },
+    "embedding_preview": [
+      -0.14806582,
+      0.321625799,
+      -2.98065948,
+      -0.594245672,
+      2.31645894,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3Jldmlld2VyLm1kIzE=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.764Z",
+      "scope": "AGENTS",
+      "source": "agents/reviewer.md",
+      "text": "## Output Format\n- ONLY output valid JSON: `{ \"refinements\": { \"path\": \"updated code\" }, \"message\": \"...\" }`\n- Empty refinements `{}` if no issues found\n- Only provide full updated code for files with issues\n"
+    },
+    "embedding_preview": [
+      0.764166474,
+      -0.471767843,
+      -2.74942875,
+      -0.562998,
+      1.9302274,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3Jldmlld2VyLm1kIzM=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.835Z",
+      "scope": "AGENTS",
+      "source": "agents/reviewer.md",
+      "text": "## Common Issues\n- Missing or incorrect `\"use client\"` directives\n- Unbalanced JSX tags\n- Missing exports\n- Incomplete implementation (placeholders, TODOs)\n- Non-premium UI (plain styles, no effects)\n- Missing TypeScript types\n- Unused imports\n- Missing error handling\n"
+    },
+    "embedding_preview": [
+      0.273990184,
+      0.180181578,
+      -2.89756751,
+      -1.21057558,
+      1.6665442,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjNQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:33.066Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "## Metadata\n- **Dynamic**: Use `generateMetadata({ params }): Promise<Metadata>` for dynamic pages\n- **Static**: Export `const metadata: Metadata = { ... }` for static pages\n- **OpenGraph**: Always include `title`, `description`, and `openGraph` images\n"
+    },
+    "embedding_preview": [
+      -0.115987368,
+      0.773497462,
+      -3.17062,
+      -1.61410105,
+      1.71146083,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzQ=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.684Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "## Code Quality\n- Complete valid TypeScript/TSX\n- All necessary imports\n- Export default for pages/components\n- Balanced JSX tags\n- Proper TypeScript types\n- Error handling with try-catch\n"
+    },
+    "embedding_preview": [
+      -0.178661048,
+      1.02047956,
+      -3.03980064,
+      -0.701854885,
+      1.67461181,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3BsYW5uZXIubWQjMg==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.038Z",
+      "scope": "AGENTS",
+      "source": "agents/planner.md",
+      "text": "## Planning Process\n- Analyze user request deeply for key features\n- Identify pages, components, state management needs\n- Consider data flow and API requirements\n- Plan authentication if user mentions login/users\n- Design database schema if data persistence needed\n- Ensure scalability and extensibility\n"
+    },
+    "embedding_preview": [
+      -0.612616956,
+      1.37447798,
+      -2.98508024,
+      -0.394932777,
+      1.12891126,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9hcmNoaXRlY3R1cmUubWQjMA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:30.427Z",
+      "scope": "CORE",
+      "source": "core/architecture.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 95\nSCOPE: global\nLAST-UPDATED: 2026-01-27\n---\n\n# Architecture Patterns\n"
+    },
+    "embedding_preview": [
+      -0.231488287,
+      0.723240316,
+      -3.5355494,
+      -0.52750659,
+      0.371791422,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzY=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.783Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "## Integration\n- Reference existing files appropriately\n- Use provided utilities and components\n- Maintain project conventions\n- Don't duplicate existing functionality\n"
+    },
+    "embedding_preview": [
+      0.0896210149,
+      -0.287127733,
+      -2.8864975,
+      -1.56531763,
+      0.941362,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3Jldmlld2VyLm1kIzI=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.802Z",
+      "scope": "AGENTS",
+      "source": "agents/reviewer.md",
+      "text": "## Review Checklist\n- **Completeness**: All plan features implemented?\n- **Correctness**: Syntax, logic, best practices correct?\n- **Design**: Premium UI as specified? Modern, responsive?\n- **Integration**: Works with existing files?\n- **Rules**: `\"use client\"` correct? Exports present? JSX balanced?\n- **Performance**: Unnecessary re-renders? Heavy computations memoized?\n- **Accessibility**: Semantic HTML? ARIA labels?\n"
+    },
+    "embedding_preview": [
+      -0.203308746,
+      0.445136487,
+      -2.94385433,
+      -1.22699964,
+      1.60885537,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9yZWFjdC5tZCMy",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:34.075Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/react.md",
+      "text": "## Common Hooks\n- `useState` - Local component state\n- `useEffect` - Side effects (DOM updates, subscriptions, timers)\n- `useContext` - Consume context\n- `useMemo` - Memoize expensive calculations\n- `useCallback` - Memoize functions\n- `useRef` - Mutable refs and DOM access\n"
+    },
+    "embedding_preview": [
+      0.365598768,
+      0.816707075,
+      -3.12590885,
+      -1.07717764,
+      1.01916659,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3Jldmlld2VyLm1kIzQ=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.873Z",
+      "scope": "AGENTS",
+      "source": "agents/reviewer.md",
+      "text": "## Review Focus\n- Prioritize correctness and completeness\n- Check for subtle bugs\n- Ensure consistency with project conventions\n- Verify premium design standards\n"
+    },
+    "embedding_preview": [
+      0.908684,
+      0.460887909,
+      -3.33934021,
+      -0.829641461,
+      1.90229,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9jb2RpbmdfcnVsZXMubWQjNA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:32.038Z",
+      "scope": "CORE",
+      "source": "core/coding_rules.md",
+      "text": "## Error Handling\n- Always use try-catch for async operations\n- Provide descriptive error messages\n- Log errors with context for debugging\n- Handle edge cases explicitly\n"
+    },
+    "embedding_preview": [
+      0.915196121,
+      0.229281262,
+      -3.21454215,
+      -0.571925282,
+      2.65121031,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9hcmNoaXRlY3R1cmUubWQjNQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:30.596Z",
+      "scope": "CORE",
+      "source": "core/architecture.md",
+      "text": "## Performance\n- Lazy load heavy components\n- Memoize expensive calculations\n- Avoid premature optimization\n- Profile before optimizing\n"
+    },
+    "embedding_preview": [
+      0.854929,
+      1.45279694,
+      -3.59083557,
+      -0.0419451818,
+      0.839472055,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzc=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.820Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "## Validation\n- Code must compile without errors\n- No syntax errors\n- No unbalanced JSX\n- No missing imports\n"
+    },
+    "embedding_preview": [
+      0.104143493,
+      0.188576207,
+      -3.02551365,
+      -1.11236882,
+      1.43448758,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9jb2RpbmdfcnVsZXMubWQjMQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:31.870Z",
+      "scope": "CORE",
+      "source": "core/coding_rules.md",
+      "text": "## General Principles\n- Prefer readability over cleverness\n- Write self-documenting code with clear variable and function names\n- Keep functions focused on a single responsibility\n- Maximum function length: 50 lines\n"
+    },
+    "embedding_preview": [
+      -0.133370444,
+      0.324461222,
+      -3.47860026,
+      -1.64726794,
+      0.832901299,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzI=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.609Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "## Code Completeness\n- NO placeholders, NO TODOs, NO \"implement later\" comments\n- NO comments like `{/* rest of code */}` or `// ... more code`\n- Implement ALL features, logic, UI, state, effects\n- Everything must be production-ready\n"
+    },
+    "embedding_preview": [
+      -0.361263841,
+      0.549562,
+      -2.52959752,
+      -1.68136513,
+      2.0270009,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjNA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:33.013Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "## Configuration\n- **Output**: Use `output: 'standalone'` in `next.config.mjs` for Docker optimization\n- **Images**: Use `next/image` exclusively with defined width/height or fill\n- **Fonts**: Use `next/font` with `variable` for Tailwind integration\n"
+    },
+    "embedding_preview": [
+      0.0274210181,
+      1.0528,
+      -2.73528528,
+      -1.6967665,
+      -0.371906251,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3BsYW5uZXIubWQjNg==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.179Z",
+      "scope": "AGENTS",
+      "source": "agents/planner.md",
+      "text": "## Assumptions\n- If request is vague, make reasonable assumptions for complete MVP\n- Document assumptions in plan\n- Prefer modern best practices\n"
+    },
+    "embedding_preview": [
+      0.505819201,
+      1.20573401,
+      -3.64517379,
+      -0.328502715,
+      0.939330399,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjMw==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:32.957Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "## Components\n- **Server Default**: All components are Server Components by default\n- **Client Boundary**: Add `\"use client\";` ONLY when using hooks (`useState`, `useEffect`) or event listeners\n- **Composition**: Pass Server Components as `children` to Client Components to preserve rendering optimization\n"
+    },
+    "embedding_preview": [
+      -0.114496671,
+      0.473005831,
+      -2.54784298,
+      -1.73140049,
+      1.82688951,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "Y29yZS9hcmNoaXRlY3R1cmUubWQjMQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:30.460Z",
+      "scope": "CORE",
+      "source": "core/architecture.md",
+      "text": "## Component Structure\n- Separate concerns: presentation components vs container components\n- Keep components small and focused (< 200 lines)\n- Extract reusable logic into custom hooks\n- Use composition over inheritance\n"
+    },
+    "embedding_preview": [
+      -0.923567772,
+      0.86272639,
+      -2.52922726,
+      -1.60474229,
+      0.719184101,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL2NvZGVyLm1kIzA=",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:25.543Z",
+      "scope": "AGENTS",
+      "source": "agents/coder.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 60\nSCOPE: agent/coder\nLAST-UPDATED: 2026-01-27\n---\n\n# Code Generation Agent Rules\n"
+    },
+    "embedding_preview": [
+      -0.486608595,
+      -0.131242126,
+      -3.32911658,
+      -0.0835040659,
+      1.42151141,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3BsYW5uZXIubWQjMA==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:28.945Z",
+      "scope": "AGENTS",
+      "source": "agents/planner.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 60\nSCOPE: agent/planner\nLAST-UPDATED: 2026-01-27\n---\n\n# Planning Agent Rules\n"
+    },
+    "embedding_preview": [
+      -0.443278581,
+      0.0963824764,
+      -3.56919789,
+      -0.141891181,
+      0.293675661,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3BsYW5uZXIubWQjMw==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:29.071Z",
+      "scope": "AGENTS",
+      "source": "agents/planner.md",
+      "text": "## File Structure Planning\n- Full app structure: `app/`, `components/`, `lib/`\n- Routing with App Router patterns\n- Separate concerns: UI, logic, data\n- Plan for reusability\n"
+    },
+    "embedding_preview": [
+      -0.184954166,
+      0.489889145,
+      -2.49147272,
+      -1.20651066,
+      0.964991808,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9yZWFjdC5tZCM1",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:34.234Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/react.md",
+      "text": "## State Updates\n- State updates are asynchronous\n- Use functional updates when new state depends on old: `setState(prev => prev + 1)`\n- Batch state updates automatically\n- Never mutate state directly\n"
+    },
+    "embedding_preview": [
+      0.0712740943,
+      -0.379887134,
+      -3.42063618,
+      0.110383675,
+      1.32122862,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9uZXh0anMubWQjNw==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:15:48.012Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/nextjs.md",
+      "text": "## Imports\n- Use `next/server` for server-side utilities\n- Use `next/navigation` for client-side routing\n- Never import from `next/router` (Pages Router)\n"
+    },
+    "embedding_preview": [
+      -0.79730767,
+      0.781209886,
+      -3.30754948,
+      -1.52482677,
+      1.28271055,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy9yZWFjdC5tZCMz",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:34.129Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/react.md",
+      "text": "## Component Patterns\n- Functional components only (no class components)\n- Export default for pages, named exports for reusable components\n- Use destructuring for props\n- Provide prop types with TypeScript interfaces\n- Use children prop for composition\n"
+    },
+    "embedding_preview": [
+      -0.548475504,
+      0.172211215,
+      -2.70692062,
+      -1.31745374,
+      0.862129,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "ZnJhbWV3b3Jrcy90YWlsd2luZC5tZCMw",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:35.183Z",
+      "scope": "FRAMEWORKS",
+      "source": "frameworks/tailwind.md",
+      "text": "---\nKB-VERSION: 1.0.0\nPRIORITY: 75\nSCOPE: framework/tailwind\nLAST-UPDATED: 2026-01-27\n---\n"
+    },
+    "embedding_preview": [
+      0.570590675,
+      0.561548471,
+      -3.7886734,
+      -1.65794528,
+      0.845640779,
+      "... (768 total)"
+    ]
+  },
+  {
+    "id": "YWdlbnRzL3BsYW5uZXIubWQjMQ==",
+    "metadata": {
+      "lastUpdated": "2026-02-01T10:30:28.976Z",
+      "scope": "AGENTS",
+      "source": "agents/planner.md",
+      "text": "## Output Format\n- ONLY output valid JSON, nothing else\n- Format: `{ \"plan\": \"...\", \"files_to_generate\": [...], \"message\": \"...\" }`\n- Plan should be detailed and actionable\n"
+    },
+    "embedding_preview": [
+      -0.0615515932,
+      0.466514438,
+      -2.7231698,
+      -0.600702226,
+      1.71034169,
+      "... (768 total)"
+    ]
+  }
+]

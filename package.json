@@ -8,7 +8,8 @@
     "start-preview": "ts-node start-preview.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "watch-kb": "npx tsx scripts/auto-sync-kb.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.2",

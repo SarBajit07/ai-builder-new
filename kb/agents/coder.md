@@ -50,4 +50,9 @@ LAST-UPDATED: 2026-01-27
 - Code must compile without errors
 - No syntax errors
 - No unbalanced JSX
-- No missing imports
+- No missing imports (verify all imports exist)
+
+## Dependency Rules
+- **Lucide Icons**: Use named imports `import { X } from 'lucide-react'`. NEVER path imports.
+- **UI Libraries**: Assume NO shadcn/radix pre-installed. Write raw Tailwind or generate the UI component code completely.
+- **Imports**: Verify file existence before importing from `@/components/...`.

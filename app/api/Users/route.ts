@@ -112,7 +112,7 @@ export async function GET() {
 
     // Security Check: Ensure user is admin
     const { getServerSession } = await import("next-auth");
-    const { authOptions } = await import("@/app/api/auth/[...nextauth]/route");
+    const { authOptions } = await import("@/lib/auth");
     const session = await getServerSession(authOptions);
 
     if ((session?.user as any)?.role !== "admin") {

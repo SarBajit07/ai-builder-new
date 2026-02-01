@@ -60,7 +60,7 @@ export const ensureIndexExists = async () => {
             console.log(`Creating Pinecone index: ${indexName}`);
             await client.createIndex({
                 name: indexName,
-                dimension: 1024, // Dimension for llama-text-embed-v2 model
+                dimension: 768, // Dimension for Ollama nomic-embed-text model
                 metric: 'cosine',
                 spec: {
                     serverless: {

@@ -1,0 +1,32 @@
+{
+  "agents/coder.md": {
+    "hash": "e299ee447d5ba23b9f173fba21a8bd434c2eca158421d87c992731127d431318"
+  },
+  "agents/planner.md": {
+    "hash": "aedd5061616d139804ee63eaabe45f8c2d3646e5934fb7086e9b3b9afedd0086"
+  },
+  "agents/reviewer.md": {
+    "hash": "053b37d4f3cf8d9fca986f97c7ef88915733dffa4d7758227b4a06d01c2b84a4"
+  },
+  "core/architecture.md": {
+    "hash": "ae69f03dbc1466e6664387e4fd21424ae38d17dc0c3c081db0936decb44d1c9e"
+  },
+  "core/coding_rules.md": {
+    "hash": "2042c5e7693dcbc496df2f36bc37d5416d6e7cbc9f575a52a43b550cb3a35885"
+  },
+  "frameworks/nextjs.md": {
+    "hash": "22612f18a58f554f7a968ec679a98b79b53447226991eea69f65d7a064425a06"
+  },
+  "frameworks/react.md": {
+    "hash": "beb413d9ca324b874599091f06c8696a73b278523dd09ab213effc8c0f90be93"
+  },
+  "frameworks/tailwind.md": {
+    "hash": "a27ce5b4040bdee205bab1afea529b97d7dd46613d07e0866f1db17cab54b766"
+  },
+  "project/conventions.md": {
+    "hash": "eb720c076b31df91688bcd0246ed136492d44dded4291c87f3b372546c386ccc"
+  },
+  "project/ui_patterns.md": {
+    "hash": "ac06a6c416b2589fe1c51fc1ec59fef3c9198748be7e2c38c56485f74604a05b"
+  }
+}

@@ -19,6 +19,7 @@ import ChatPanel from "@/components/builder/ChatPanel";
 import PreviewPanel from "@/components/builder/PreviewPanel";
 import CodeEditor from "@/components/builder/CodeEditor";
 import LogoutButton from "@/components/builder/LogoutButton";
+import HistorySidebar from "@/components/builder/HistorySidebar";
 import { ProjectState } from "@/types/project";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +53,7 @@ function BuilderContent() {
   }, [status, projectId]);
 
   const loadProject = async (id: string) => {
+    console.log("[BuilderContent] Loading project:", id);
     setLoadingProject(true);
     try {
       const response = await fetch(`/api/projects?id=${id}`);
@@ -224,6 +226,9 @@ function BuilderContent() {
       </header>
 
       <main className="flex flex-1 overflow-hidden">
+        {/* History sidebar */}
+        <HistorySidebar currentProjectId={projectId || undefined} />
+
         {/* Chat sidebar */}
         <div className="w-96 border-r border-white/10 bg-[#111]/80 backdrop-blur-md flex flex-col overflow-hidden">
           <ChatPanel

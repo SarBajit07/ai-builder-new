@@ -1,10 +1,7 @@
 self.__BUILD_MANIFEST = {
-<<<<<<< HEAD
-=======
   "/_error": [
     "static/chunks/pages/_error.js"
   ],
->>>>>>> rajni
   "__rewrites": {
     "afterFiles": [],
     "beforeFiles": [],

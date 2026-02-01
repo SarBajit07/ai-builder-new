@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { User } from "./entities/User";
 import { Project } from "./entities/Project";
+import { ChatHistory } from "./entities/ChatHistory";
 
 const globalForDataSource = globalThis as unknown as {
   dataSource: DataSource | undefined;
@@ -19,15 +20,22 @@ export const AppDataSource = async () => {
     return globalForDataSource.dataSource;
   }
 
+  console.log("[DB] Initializing new DataSource...");
   const ds = new DataSource({
     type: "sqlite",
     database: "db.sqlite",
     synchronize: true,
-    logging: false, // set to true only when experimental debugging needed
-    entities: [User, Project],
+    logging: false, // Disabled logging to reduce terminal noise
+    entities: [User, Project, ChatHistory],
   });
 
-  await ds.initialize();
+  try {
+    await ds.initialize();
+    console.log("[DB] DataSource initialized successfully.");
+  } catch (err) {
+    console.error("[DB] Failed to initialize DataSource:", err);
+    throw err;
+  }
 
   if (process.env.NODE_ENV !== "production") {
     globalForDataSource.dataSource = ds;

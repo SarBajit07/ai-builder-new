@@ -1,8 +1,5 @@
 {
   "pages": {
-<<<<<<< HEAD
-    "/_app": []
-=======
     "/_app": [
       "static/chunks/node_modules_next_dist_compiled_8ca6b690._.js",
       "static/chunks/node_modules_next_dist_shared_lib_82dc2e9d._.js",
@@ -29,7 +26,6 @@
       "static/chunks/pages__error_2da965e7._.js",
       "static/chunks/turbopack-pages__error_9f8f7792._.js"
     ]
->>>>>>> rajni
   },
   "devFiles": [],
   "polyfillFiles": [],

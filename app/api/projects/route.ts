@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import { AppDataSource } from "@/lib/db/data-source";
 import { Project } from "@/lib/db/entities/Project";
 import { User } from "@/lib/db/entities/User";
@@ -66,6 +66,7 @@ export async function GET(req: Request) {
       });
 
       if (!project) {
+        console.warn("[API Projects GET] Project not found:", id);
         return NextResponse.json({ error: "Project not found" }, { status: 404 });
       }
 
@@ -80,8 +81,8 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json(projects);
-  } catch (error) {
-    console.error("Error fetching projects:", error);
+  } catch (error: any) {
+    console.error("[API Projects GET] ERROR:", error);
     return NextResponse.json(
       { error: "Failed to fetch projects" },
       { status: 500 }
